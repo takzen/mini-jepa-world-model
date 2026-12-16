@@ -9,10 +9,10 @@ A step-by-step educational lab for building a **Joint-Embedding Predictive Archi
 | # | Script | Concept | Status |
 | :-: | :--- | :--- | :---: |
 | 1 | `01_pendulum.py` | 2D pendulum + 16 noisy distractor channels (raw 19D observation) | Done |
-| 2 | `02_naive_jepa.py` | Minimal Encoder + Predictor with plain MSE (representation collapse) | Next |
-| 3 | `03_vicreg.py` | Adding VICReg variance & covariance regularization | Planned |
-| 4 | `04_probe_and_noise.py` | Linear probing + distractor noise sensitivity test | Planned |
-| 5 | `05_action_model.py` | Action-conditioned predictor `P(z_t, u_t)` + multi-step rollouts | Planned |
+| 2 | `02_naive_jepa.py` | Minimal Encoder + Predictor with plain MSE (representation collapse) | Done |
+| 3 | `03_vicreg.py` | Adding VICReg variance & covariance regularization | Done |
+| 4 | `04_probe_and_noise.py` | Linear probing + distractor noise sensitivity test | Done |
+| 5 | `05_action_model.py` | Action-conditioned predictor `P(z_t, u_t)` + multi-step rollouts | Next |
 | 6 | `06_planner_cem.py` | Latent-space CEM planner (underactuated swing-up MPC) | Planned |
 | 7 | `07_physics_shift.py` | Sudden physical shift + online latent disturbance observer | Planned |
 | 8 | `08_benchmark.py` | Benchmark: PID vs. input-space MSE decoder vs. Mini-JEPA | Planned |
