@@ -3,92 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini-JEPA World Model — Step-by-Step Interactive Lab</title>
+  <title>Mini-JEPA World Model — Interactive Lab</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --panel: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --green: #22c55e;
-      --red: #fb7185;
-      --blue: #3b82f6;
-      --cyan: #38bdf8;
+      --bg: #09090b;
+      --card: #111114;
+      --panel: #16161a;
+      --border: #27272a;
+      --border-hi: #3f3f46;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.12);
+      --noise: #52525b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 64px; }
-    h1 { margin: 0 0 6px; font-size: 1.8rem; }
-    .sub { color: var(--muted); margin: 0 0 22px; font-size: 0.96rem; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 72px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 4px 0 0; font-size: 0.92rem; }
+    .gh-link {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .gh-link:hover { border-color: var(--border-hi); color: var(--text); }
+
     .roadmap {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
     .step {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+    .step strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--muted);
+      margin-bottom: 2px;
     }
     .step.done {
-      border-color: var(--green);
-      color: var(--text);
-      background: rgba(34, 197, 94, 0.08);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--muted);
     }
-    .step strong { display: block; font-size: 0.85rem; margin-bottom: 2px; }
+    .step.done strong { color: var(--text); }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 22px;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 24px;
     }
-    .card h2 { margin: 0 0 6px; font-size: 1.25rem; }
-    .desc { color: var(--muted); margin: 0 0 14px; font-size: 0.92rem; }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card h2 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .desc { color: var(--muted); margin: 0 0 16px; font-size: 0.9rem; max-width: 78ch; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      color: var(--text);
+      background: #1c1c21;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       background: var(--panel);
+      border: 1px solid var(--border);
       padding: 10px 14px;
       border-radius: 8px;
     }
     button {
-      background: var(--blue);
-      color: #fff;
+      background: var(--text);
+      color: #09090b;
       border: none;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 6px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
-    button.sec { background: #334155; }
-    button:hover { filter: brightness(1.1); }
-    label { font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-    input[type="range"] { accent-color: var(--blue); }
+    button.sec {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-hi);
+    }
+    button:hover { opacity: 0.88; }
+    label {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 6px;
+    }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
     .pill {
       margin-left: auto;
-      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
       padding: 4px 10px;
-      border-radius: 999px;
-      background: #0f172a;
+      border-radius: 6px;
+      background: var(--bg);
       border: 1px solid var(--border);
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
+
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     canvas {
       width: 100%;
@@ -97,52 +169,57 @@
       border-radius: 8px;
       display: block;
     }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer { color: var(--muted); font-size: 0.84rem; margin-top: 24px; text-align: center; }
+    footer {
+      color: var(--dim);
+      font-size: 0.8rem;
+      margin-top: 28px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Mini-JEPA World Model — Interactive Lab</h1>
-    <p class="sub">
-      Building a Joint-Embedding Predictive Architecture (JEPA) from scratch in PyTorch, one small lesson at a time.
-      <a href="https://github.com/takzen/mini-jepa-world-model">View source on GitHub</a>
-    </p>
+    <div>
+      <h1>Mini-JEPA World Model</h1>
+      <p class="sub">Step-by-step educational implementation of a Joint-Embedding Predictive Architecture in pure PyTorch.</p>
+    </div>
+    <a class="gh-link" href="https://github.com/takzen/mini-jepa-world-model">GitHub Repository &rarr;</a>
   </header>
 
   <div class="roadmap">
-    <div class="step done"><strong>01. Pendulum</strong>Raw 19D input + noise</div>
-    <div class="step"><strong>02. Naive JEPA</strong>Representation collapse</div>
-    <div class="step"><strong>03. VICReg</strong>Preventing collapse</div>
-    <div class="step"><strong>04. Probing</strong>Reading physics from z</div>
-    <div class="step"><strong>05. Actions</strong>P(z_t, u_t) rollouts</div>
-    <div class="step"><strong>06. CEM Plan</strong>Latent swing-up MPC</div>
-    <div class="step"><strong>07. Shift</strong>Online disturbance ID</div>
+    <div class="step done"><strong>01. Pendulum</strong>19D raw input</div>
+    <div class="step"><strong>02. Naive JEPA</strong>Collapse demo</div>
+    <div class="step"><strong>03. VICReg</strong>Fix collapse</div>
+    <div class="step"><strong>04. Probing</strong>State in z</div>
+    <div class="step"><strong>05. Actions</strong>P(z, u) rollout</div>
+    <div class="step"><strong>06. CEM Plan</strong>Swing-up MPC</div>
+    <div class="step"><strong>07. Shift</strong>Disturbance ID</div>
     <div class="step"><strong>08. Benchmark</strong>PID vs MSE vs JEPA</div>
   </div>
 
-  <!-- LESSON 1 -->
   <section class="card">
-    <h2>Lesson 1: The Environment (<code>01_pendulum.py</code>)</h2>
+    <div class="card-head">
+      <h2>Lesson 1: The Environment</h2>
+      <span class="tag">01_pendulum.py</span>
+    </div>
     <p class="desc">
-      Before adding any neural network, look at what the model actually receives every <code>50 ms</code>:
-      a <strong>19-number vector <code>x_t</code></strong> where only the first <strong>3 numbers</strong> describe the pendulum
-      (<code>sin(θ), cos(θ), ω/5</code>), and the remaining <strong>16 numbers</strong> are pure unpredictable noise.
-      In Lessons 2–3 we will teach JEPA to ignore those 16 noise channels without ever telling it which channels are noise.
+      Every <code>50 ms</code>, the network receives a <strong>19-number vector <code>x_t</code></strong>:
+      only the first <strong>3 channels</strong> (amber) carry real physics (<code>sin &theta;, cos &theta;, &omega;/5</code>),
+      while the remaining <strong>16 channels</strong> (gray) are pure random noise.
+      In Lessons 2 and 3, JEPA will learn to discard those 16 noise channels automatically.
     </p>
 
     <div class="controls">
       <button id="btnPlay">Pause</button>
-      <button id="btnReset" class="sec">Drop from 86°</button>
-      <button id="btnKick" class="sec">Push Hard</button>
+      <button id="btnReset" class="sec">Drop (86&deg;)</button>
+      <button id="btnKick" class="sec">Push</button>
       <label>
-        Noise std:
+        Noise &sigma;:
         <input id="noiseSlider" type="range" min="0" max="2" step="0.1" value="1.0" />
-        <span id="noiseVal">1.0</span>
+        <span id="noiseVal" style="font-family:ui-monospace,monospace;color:#fafafa">1.0</span>
       </label>
-      <span id="statePill" class="pill">θ = 1.50 rad | ω = 0.00</span>
+      <span id="statePill" class="pill">&theta; = 1.50 rad | &omega; = 0.00</span>
     </div>
 
     <div class="grid-2">
@@ -152,7 +229,7 @@
   </section>
 
   <footer>
-    Mini-JEPA World Model Lab • New interactive sections are added as each lesson is completed.
+    Mini-JEPA World Model Lab &middot; New interactive lessons added as the series progresses.
   </footer>
 </div>
 
@@ -194,25 +271,25 @@ function buildObs() {
 function drawPendulum() {
   const W = cP.canvas.width, H = cP.canvas.height;
   cP.clearRect(0, 0, W, H);
-  cP.fillStyle = "#1e293b";
+  cP.fillStyle = "#16161a";
   cP.fillRect(0, 0, W, H);
 
-  const cx = W * 0.5, cy = H * 0.5, R = 105;
+  const cx = W * 0.5, cy = H * 0.52, R = 104;
 
-  cP.fillStyle = "#f8fafc";
-  cP.font = "bold 14px system-ui";
+  cP.fillStyle = "#e4e4e7";
+  cP.font = "600 13px Inter, system-ui, sans-serif";
   cP.textAlign = "left";
-  cP.fillText("Physical System (2D Pendulum)", 14, 24);
+  cP.fillText("Physical System (2D Pendulum)", 16, 24);
 
   // Orbit circle
-  cP.strokeStyle = "rgba(148,163,184,0.18)";
+  cP.strokeStyle = "#27272a";
   cP.lineWidth = 1.5;
   cP.beginPath();
   cP.arc(cx, cy, R, 0, Math.PI * 2);
   cP.stroke();
 
-  // Reference vertical down (theta = 0)
-  cP.strokeStyle = "rgba(148,163,184,0.25)";
+  // Reference vertical down
+  cP.strokeStyle = "#27272a";
   cP.setLineDash([4, 4]);
   cP.beginPath();
   cP.moveTo(cx, cy);
@@ -223,52 +300,66 @@ function drawPendulum() {
   const bx = cx + R * Math.sin(theta);
   const by = cy + R * Math.cos(theta);
 
-  cP.strokeStyle = "#e2e8f0";
-  cP.lineWidth = 6;
+  // Rod
+  cP.strokeStyle = "#d4d4d8";
+  cP.lineWidth = 4.5;
   cP.lineCap = "round";
   cP.beginPath();
   cP.moveTo(cx, cy);
   cP.lineTo(bx, by);
   cP.stroke();
 
-  cP.fillStyle = "#94a3b8";
+  // Pivot
+  cP.fillStyle = "#71717a";
   cP.beginPath();
-  cP.arc(cx, cy, 6, 0, Math.PI * 2);
+  cP.arc(cx, cy, 5, 0, Math.PI * 2);
   cP.fill();
 
-  cP.fillStyle = "#22c55e";
-  cP.strokeStyle = "#fff";
+  // Bob
+  cP.fillStyle = "#f59e0b";
+  cP.strokeStyle = "#fafafa";
   cP.lineWidth = 2;
   cP.beginPath();
-  cP.arc(bx, by, 13, 0, Math.PI * 2);
+  cP.arc(bx, by, 12, 0, Math.PI * 2);
   cP.fill();
   cP.stroke();
 
-  cP.fillStyle = "#94a3b8";
-  cP.font = "12px system-ui";
+  cP.fillStyle = "#71717a";
+  cP.font = "11px ui-monospace, monospace";
   cP.textAlign = "center";
   cP.fillText("θ = 0 (bottom)", cx, cy + R + 22);
-  cP.fillText("θ = ±π (top)", cx, cy - R - 12);
+  cP.fillText("θ = ±π (top)", cx, cy - R - 10);
 }
 
 function drawObs(obs) {
   const W = cO.canvas.width, H = cO.canvas.height;
   cO.clearRect(0, 0, W, H);
-  cO.fillStyle = "#1e293b";
+  cO.fillStyle = "#16161a";
   cO.fillRect(0, 0, W, H);
 
-  cO.fillStyle = "#f8fafc";
-  cO.font = "bold 14px system-ui";
+  cO.fillStyle = "#e4e4e7";
+  cO.font = "600 13px Inter, system-ui, sans-serif";
   cO.textAlign = "left";
-  cO.fillText("Raw Observation Vector x_t (19 channels)", 14, 24);
+  cO.fillText("Raw Observation Vector x_t (19 channels)", 16, 24);
 
   const padX = 16;
   const barW = (W - 2 * padX) / obs.length;
   const midY = H * 0.54;
   const scale = 38;
 
-  cO.strokeStyle = "rgba(148,163,184,0.35)";
+  // Subtle horizontal grid
+  cO.strokeStyle = "#222228";
   cO.lineWidth = 1;
+  [-2, -1, 1, 2].forEach(lvl => {
+    const y = midY - lvl * scale;
+    cO.beginPath();
+    cO.moveTo(padX, y);
+    cO.lineTo(W - padX, y);
+    cO.stroke();
+  });
+
+  // Zero axis
+  cO.strokeStyle = "#3f3f46";
   cO.beginPath();
   cO.moveTo(padX, midY);
   cO.lineTo(W - padX, midY);
@@ -276,27 +367,27 @@ function drawObs(obs) {
 
   obs.forEach((v, i) => {
     const h = Math.max(-105, Math.min(105, v * scale));
-    cO.fillStyle = i < 3 ? "#22c55e" : "#fb7185";
-    const x = padX + i * barW + 2;
+    cO.fillStyle = i < 3 ? "#f59e0b" : "#52525b";
+    const x = padX + i * barW + 2.5;
     const y = h >= 0 ? midY - h : midY;
-    cO.fillRect(x, y, barW - 4, Math.max(2, Math.abs(h)));
+    cO.fillRect(x, y, barW - 5, Math.max(2, Math.abs(h)));
   });
 
-  // Divider between signal and noise
+  // Divider
   const divX = padX + 3 * barW;
-  cO.strokeStyle = "rgba(255,255,255,0.35)";
-  cO.setLineDash([4, 4]);
+  cO.strokeStyle = "#71717a";
+  cO.setLineDash([3, 4]);
   cO.beginPath();
   cO.moveTo(divX, 42);
   cO.lineTo(divX, H - 34);
   cO.stroke();
   cO.setLineDash([]);
 
-  cO.font = "12px system-ui";
-  cO.fillStyle = "#4ade80";
+  cO.font = "11px ui-monospace, monospace";
+  cO.fillStyle = "#f59e0b";
   cO.textAlign = "left";
   cO.fillText("3 signal channels", padX, H - 12);
-  cO.fillStyle = "#fb7185";
+  cO.fillStyle = "#a1a1aa";
   cO.textAlign = "right";
   cO.fillText("16 random noise channels", W - padX, H - 12);
 }
