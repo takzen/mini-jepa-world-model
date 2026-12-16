@@ -543,9 +543,21 @@ let lang = localStorage.getItem("jepa_lang") === "en" ? "en" : "pl";
 const initHash = window.location.hash.slice(1);
 let activeLesson = VALID_LESSONS.includes(initHash) ? initHash : "lesson-01";
 
+function setupCanvas(id, logicalW = 460, logicalH = 320) {
+  const el = document.getElementById(id);
+  const dpr = Math.max(window.devicePixelRatio || 1, 2);
+  el.width = Math.round(logicalW * dpr);
+  el.height = Math.round(logicalH * dpr);
+  const ctx = el.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.logicalW = logicalW;
+  ctx.logicalH = logicalH;
+  return ctx;
+}
+
 // --- Lesson 1 state ---
-const cP = document.getElementById("cPendulum").getContext("2d");
-const cO = document.getElementById("cObs").getContext("2d");
+const cP = setupCanvas("cPendulum");
+const cO = setupCanvas("cObs");
 const pill = document.getElementById("statePill");
 const noiseSlider = document.getElementById("noiseSlider");
 const noiseVal = document.getElementById("noiseVal");
@@ -555,8 +567,8 @@ let theta = 1.5, omega = 0.0, playing = true, noiseStd = 1.0;
 
 // --- Lesson 2 state ---
 const L2 = window.L2_DATA;
-const cL2Curves = document.getElementById("cL2Curves").getContext("2d");
-const cL2Live = document.getElementById("cL2Live").getContext("2d");
+const cL2Curves = setupCanvas("cL2Curves");
+const cL2Live = setupCanvas("cL2Live");
 const l2Slider = document.getElementById("l2Slider");
 const l2EpochVal = document.getElementById("l2EpochVal");
 const l2Pill = document.getElementById("l2Pill");
@@ -565,8 +577,8 @@ let l2SnapIdx = 0, l2SwingIdx = 0, l2Animating = false, l2AnimCounter = 0;
 
 // --- Lesson 3 state ---
 const L3 = window.L3_DATA;
-const cL3Curves = document.getElementById("cL3Curves").getContext("2d");
-const cL3Live = document.getElementById("cL3Live").getContext("2d");
+const cL3Curves = setupCanvas("cL3Curves");
+const cL3Live = setupCanvas("cL3Live");
 const l3Slider = document.getElementById("l3Slider");
 const l3EpochVal = document.getElementById("l3EpochVal");
 const l3Pill = document.getElementById("l3Pill");
@@ -575,8 +587,8 @@ let l3SnapIdx = 11, l3SwingIdx = 0, l3Animating = false, l3AnimCounter = 0;
 
 // --- Lesson 4 state ---
 const L4 = window.L4_DATA;
-const cL4Probe = document.getElementById("cL4Probe").getContext("2d");
-const cL4Noise = document.getElementById("cL4Noise").getContext("2d");
+const cL4Probe = setupCanvas("cL4Probe");
+const cL4Noise = setupCanvas("cL4Noise");
 const btnL4Play = document.getElementById("btnL4Play");
 const btnL4Noise = document.getElementById("btnL4Noise");
 const l4Pill = document.getElementById("l4Pill");
@@ -725,7 +737,7 @@ function renderL1() {
   const t = I18N[lang];
   const obs = buildObs();
   // Pendulum
-  let W = cP.canvas.width, H = cP.canvas.height;
+  let W = cP.logicalW, H = cP.logicalH;
   cP.clearRect(0, 0, W, H); cP.fillStyle = "#16161a"; cP.fillRect(0, 0, W, H);
   const cx = W * 0.5, cy = H * 0.52, R = 104;
   cP.fillStyle = "#e4e4e7"; cP.font = "600 13px Inter, system-ui, sans-serif"; cP.textAlign = "left";
@@ -733,12 +745,12 @@ function renderL1() {
   cP.strokeStyle = "#27272a"; cP.setLineDash([4, 4]);
   cP.beginPath(); cP.moveTo(cx, cy); cP.lineTo(cx, cy + R); cP.stroke(); cP.setLineDash([]);
   drawMiniPendulum(cP, cx, cy, R, theta, "#f59e0b");
-  cP.fillStyle = "#71717a"; cP.font = "11px ui-monospace, monospace"; cP.textAlign = "center";
+  cP.fillStyle = "#a1a1aa"; cP.font = "11px ui-monospace, monospace"; cP.textAlign = "center";
   cP.fillText(t.cPendBottom, cx, cy + R + 22);
   cP.fillText(t.cPendTop, cx, cy - R - 10);
 
   // Obs bars
-  W = cO.canvas.width; H = cO.canvas.height;
+  W = cO.logicalW; H = cO.logicalH;
   cO.clearRect(0, 0, W, H); cO.fillStyle = "#16161a"; cO.fillRect(0, 0, W, H);
   cO.fillStyle = "#e4e4e7"; cO.font = "600 13px Inter, system-ui, sans-serif"; cO.textAlign = "left";
   cO.fillText(t.cObsTitle, 16, 24);
@@ -750,7 +762,7 @@ function renderL1() {
   cO.strokeStyle = "#3f3f46"; cO.beginPath(); cO.moveTo(padX, midY); cO.lineTo(W - padX, midY); cO.stroke();
   obs.forEach((v, i) => {
     const h = Math.max(-105, Math.min(105, v * scale));
-    cO.fillStyle = i < 3 ? "#f59e0b" : "#52525b";
+    cO.fillStyle = i < 3 ? "#f59e0b" : "#6b6b78";
     cO.fillRect(padX + i * barW + 2.5, h >= 0 ? midY - h : midY, barW - 5, Math.max(2, Math.abs(h)));
   });
   const divX = padX + 3 * barW;
@@ -774,7 +786,7 @@ function renderL2() {
   l2Pill.textContent = `MSE = ${L2.mse[ep].toFixed(6)} | std(z) = ${L2.std[ep].toFixed(4)}`;
 
   // Curves
-  let W = cL2Curves.canvas.width, H = cL2Curves.canvas.height;
+  let W = cL2Curves.logicalW, H = cL2Curves.logicalH;
   cL2Curves.clearRect(0, 0, W, H); cL2Curves.fillStyle = "#16161a"; cL2Curves.fillRect(0, 0, W, H);
   cL2Curves.fillStyle = "#e4e4e7"; cL2Curves.font = "600 13px Inter, system-ui, sans-serif"; cL2Curves.textAlign = "left";
   cL2Curves.fillText(t.cL2CurveTitle, 16, 24);
@@ -785,7 +797,7 @@ function renderL2() {
   const yOf = v => padT + ch * (1 - Math.max(0, Math.min(1, (Math.log10(Math.max(v, 1e-7)) - minLog) / (maxLog - minLog))));
 
   cL2Curves.strokeStyle = "#222228"; cL2Curves.lineWidth = 1;
-  cL2Curves.font = "10.5px ui-monospace, monospace"; cL2Curves.fillStyle = "#71717a"; cL2Curves.textAlign = "right";
+  cL2Curves.font = "10.5px ui-monospace, monospace"; cL2Curves.fillStyle = "#a1a1aa"; cL2Curves.textAlign = "right";
   [0, -2, -4, -6].forEach(exp => {
     const y = yOf(Math.pow(10, exp));
     cL2Curves.beginPath(); cL2Curves.moveTo(padL, y); cL2Curves.lineTo(W - padR, y); cL2Curves.stroke();
@@ -815,14 +827,14 @@ function renderL2() {
   cL2Curves.fillStyle = "#e4e4e7"; cL2Curves.fillText("-- " + t.cL2StdLbl, padL + 8, H - padB - 9);
 
   // Live
-  W = cL2Live.canvas.width; H = cL2Live.canvas.height;
+  W = cL2Live.logicalW; H = cL2Live.logicalH;
   cL2Live.clearRect(0, 0, W, H); cL2Live.fillStyle = "#16161a"; cL2Live.fillRect(0, 0, W, H);
   cL2Live.fillStyle = "#e4e4e7"; cL2Live.font = "600 13px Inter, system-ui, sans-serif"; cL2Live.textAlign = "left";
   cL2Live.fillText(t.cL2LiveTitle, 16, 24);
 
   const cx = W * 0.25, cy = H * 0.49, R = 68;
   drawMiniPendulum(cL2Live, cx, cy, R, L2.thetas[l2SwingIdx], "#f59e0b");
-  cL2Live.fillStyle = "#71717a"; cL2Live.font = "11px ui-monospace, monospace"; cL2Live.textAlign = "center";
+  cL2Live.fillStyle = "#a1a1aa"; cL2Live.font = "11px ui-monospace, monospace"; cL2Live.textAlign = "center";
   cL2Live.fillText(t.cPendShort, cx, cy + R + 24);
 
   const zVec = L2.snaps[String(ep)][l2SwingIdx];
@@ -860,7 +872,7 @@ function renderL3() {
   l3Pill.textContent = `MSE = ${L3.vic_mse[ep].toFixed(5)} | std = ${L3.vic_std[ep].toFixed(3)} | cov = ${L3.vic_cov[ep].toFixed(4)}`;
 
   // Left: std(z) Naive vs VICReg (linear 0..1.35)
-  let W = cL3Curves.canvas.width, H = cL3Curves.canvas.height;
+  let W = cL3Curves.logicalW, H = cL3Curves.logicalH;
   cL3Curves.clearRect(0, 0, W, H); cL3Curves.fillStyle = "#16161a"; cL3Curves.fillRect(0, 0, W, H);
   cL3Curves.fillStyle = "#e4e4e7"; cL3Curves.font = "600 13px Inter, system-ui, sans-serif"; cL3Curves.textAlign = "left";
   cL3Curves.fillText(t.cL3CurveTitle, 16, 24);
@@ -870,7 +882,7 @@ function renderL3() {
   const yOf = v => padT + ch * (1 - Math.max(0, Math.min(1.3, v)) / 1.3);
 
   cL3Curves.strokeStyle = "#222228"; cL3Curves.lineWidth = 1;
-  cL3Curves.font = "10.5px ui-monospace, monospace"; cL3Curves.fillStyle = "#71717a"; cL3Curves.textAlign = "right";
+  cL3Curves.font = "10.5px ui-monospace, monospace"; cL3Curves.fillStyle = "#a1a1aa"; cL3Curves.textAlign = "right";
   [0.0, 0.5, 1.0, 1.25].forEach(val => {
     const y = yOf(val);
     cL3Curves.beginPath(); cL3Curves.moveTo(padL, y); cL3Curves.lineTo(W - padR, y); cL3Curves.stroke();
@@ -881,7 +893,7 @@ function renderL3() {
 
   // Target gamma = 1.0 reference line
   const y1 = yOf(1.0);
-  cL3Curves.strokeStyle = "#52525b"; cL3Curves.setLineDash([3, 3]);
+  cL3Curves.strokeStyle = "#6b6b78"; cL3Curves.setLineDash([3, 3]);
   cL3Curves.beginPath(); cL3Curves.moveTo(padL, y1); cL3Curves.lineTo(W - padR, y1); cL3Curves.stroke();
   cL3Curves.setLineDash([]);
 
@@ -907,14 +919,14 @@ function renderL3() {
   cL3Curves.fillStyle = "#a1a1aa"; cL3Curves.fillText("-- " + t.cL3NaiveLbl, padL + 10, padT + ch * 0.45 + 16);
 
   // Right: swinging pendulum + 4 live VICReg bars vs Naive flat bars
-  W = cL3Live.canvas.width; H = cL3Live.canvas.height;
+  W = cL3Live.logicalW; H = cL3Live.logicalH;
   cL3Live.clearRect(0, 0, W, H); cL3Live.fillStyle = "#16161a"; cL3Live.fillRect(0, 0, W, H);
   cL3Live.fillStyle = "#e4e4e7"; cL3Live.font = "600 13px Inter, system-ui, sans-serif"; cL3Live.textAlign = "left";
   cL3Live.fillText(t.cL3LiveTitle, 16, 24);
 
   const cx = W * 0.24, cy = H * 0.49, R = 66;
   drawMiniPendulum(cL3Live, cx, cy, R, L3.thetas[l3SwingIdx], "#f59e0b");
-  cL3Live.fillStyle = "#71717a"; cL3Live.font = "11px ui-monospace, monospace"; cL3Live.textAlign = "center";
+  cL3Live.fillStyle = "#a1a1aa"; cL3Live.font = "11px ui-monospace, monospace"; cL3Live.textAlign = "center";
   cL3Live.fillText(t.cPendShort, cx, cy + R + 24);
 
   const zv = L3.vic_snaps[String(ep)][l3SwingIdx];
@@ -934,7 +946,7 @@ function renderL3() {
     cL3Live.fillStyle = "#f59e0b";
     cL3Live.fillRect(xBase + 6, hv >= 0 ? midY - hv : midY, barW * 0.48, Math.max(2, Math.abs(hv)));
     // Naive bar (gray)
-    cL3Live.fillStyle = "#52525b";
+    cL3Live.fillStyle = "#6b6b78";
     cL3Live.fillRect(xBase + 6 + barW * 0.52, hn >= 0 ? midY - hn : midY, barW * 0.28, Math.max(2, Math.abs(hn)));
 
     cL3Live.fillStyle = "#a1a1aa"; cL3Live.font = "11px ui-monospace, monospace"; cL3Live.textAlign = "center";
@@ -958,7 +970,7 @@ function renderL4() {
   l4Pill.textContent = `R²: ${m.vicreg_r2.toFixed(3)} vs ${m.naive_r2.toFixed(3)} | noise: ${m.vicreg_noise.toFixed(3)} vs ${m.naive_noise.toFixed(2)}`;
 
   // Left: Linear probe (two pendulums: Naive vs VICReg overlaid on true gray ghost)
-  let W = cL4Probe.canvas.width, H = cL4Probe.canvas.height;
+  let W = cL4Probe.logicalW, H = cL4Probe.logicalH;
   cL4Probe.clearRect(0, 0, W, H); cL4Probe.fillStyle = "#16161a"; cL4Probe.fillRect(0, 0, W, H);
   cL4Probe.fillStyle = "#e4e4e7"; cL4Probe.font = "600 13px Inter, system-ui, sans-serif"; cL4Probe.textAlign = "left";
   cL4Probe.fillText(t.cL4ProbeTitle, 16, 24);
@@ -981,7 +993,7 @@ function renderL4() {
   cL4Probe.fillText(`${t.cL4VicSub}  (R²=${m.vicreg_r2.toFixed(3)})`, W * 0.74, H - 20);
 
   // Right: Noise resampling test with fixed pendulum
-  W = cL4Noise.canvas.width; H = cL4Noise.canvas.height;
+  W = cL4Noise.logicalW; H = cL4Noise.logicalH;
   cL4Noise.clearRect(0, 0, W, H); cL4Noise.fillStyle = "#16161a"; cL4Noise.fillRect(0, 0, W, H);
   cL4Noise.fillStyle = "#e4e4e7"; cL4Noise.font = "600 13px Inter, system-ui, sans-serif"; cL4Noise.textAlign = "left";
   cL4Noise.fillText(t.cL4NoiseTitle, 16, 24);
@@ -989,12 +1001,12 @@ function renderL4() {
   // Top half: 19D input bars (3 fixed amber, 16 jumping gray)
   const obs = L4.obs_variants[l4NoiseIdx];
   const padX = 16, barW = (W - 2 * padX) / obs.length, topMid = 104, topScale = 19;
-  cL4Noise.fillStyle = "#71717a"; cL4Noise.font = "10.5px ui-monospace, monospace";
+  cL4Noise.fillStyle = "#a1a1aa"; cL4Noise.font = "10.5px ui-monospace, monospace";
   cL4Noise.fillText(t.cL4TopSub, padX, 46);
   cL4Noise.strokeStyle = "#3f3f46"; cL4Noise.beginPath(); cL4Noise.moveTo(padX, topMid); cL4Noise.lineTo(W - padX, topMid); cL4Noise.stroke();
   obs.forEach((v, i) => {
     const h = Math.max(-44, Math.min(44, v * topScale));
-    cL4Noise.fillStyle = i < 3 ? "#f59e0b" : "#52525b";
+    cL4Noise.fillStyle = i < 3 ? "#f59e0b" : "#6b6b78";
     cL4Noise.fillRect(padX + i * barW + 2, h >= 0 ? topMid - h : topMid, barW - 4, Math.max(2, Math.abs(h)));
   });
 
@@ -1013,7 +1025,7 @@ function renderL4() {
       const h = Math.max(-48, Math.min(48, v * botScale));
       cL4Noise.fillStyle = color;
       cL4Noise.fillRect(xStart + i * bw + 6, h >= 0 ? botMid - h : botMid, bw - 12, Math.max(2, Math.abs(h)));
-      cL4Noise.fillStyle = "#71717a"; cL4Noise.font = "10px ui-monospace, monospace"; cL4Noise.textAlign = "center";
+      cL4Noise.fillStyle = "#a1a1aa"; cL4Noise.font = "10px ui-monospace, monospace"; cL4Noise.textAlign = "center";
       cL4Noise.fillText(`z${i}`, xStart + i * bw + bw * 0.5, botMid + 58);
     });
     cL4Noise.fillStyle = color; cL4Noise.font = "600 11px ui-monospace, monospace"; cL4Noise.textAlign = "center";
