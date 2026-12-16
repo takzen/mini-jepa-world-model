@@ -30,17 +30,18 @@
     .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 72px; }
     header {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 24px;
     }
+    .head-title { flex: 1; min-width: 0; }
     h1 { margin: 0; font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; }
     .sub { color: var(--muted); margin: 4px 0 0; font-size: 0.92rem; }
-    .head-actions { display: flex; align-items: center; gap: 10px; }
+    .head-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .lang-switch {
       display: inline-flex;
       border: 1px solid var(--border);
@@ -53,6 +54,7 @@
       color: var(--muted);
       border: none;
       padding: 5px 10px;
+      min-width: 36px;
       font-size: 0.78rem;
       font-weight: 600;
       border-radius: 0;
@@ -68,10 +70,16 @@
       text-decoration: none;
       border: 1px solid var(--border);
       padding: 5px 12px;
+      min-width: 158px;
+      text-align: center;
+      white-space: nowrap;
       border-radius: 6px;
       transition: border-color 0.15s, color 0.15s;
     }
     .gh-link:hover { border-color: var(--border-hi); color: var(--text); }
+    @media (max-width: 720px) {
+      header { flex-wrap: wrap; }
+    }
 
     .roadmap {
       display: grid;
@@ -146,22 +154,25 @@
       padding: 10px 14px;
       border-radius: 8px;
     }
-    button {
+    .controls button {
       background: var(--text);
       color: #09090b;
       border: none;
       padding: 6px 13px;
+      min-width: 76px;
+      text-align: center;
       border-radius: 6px;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
-    button.sec {
+    .controls button.sec {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border-hi);
     }
-    button:hover { opacity: 0.88; }
+    #btnReset { min-width: 104px; }
+    .controls button:hover { opacity: 0.88; }
     label {
       font-size: 0.83rem;
       color: var(--muted);
@@ -205,7 +216,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div>
+    <div class="head-title">
       <h1>Mini-JEPA World Model</h1>
       <p class="sub" id="tSub"></p>
     </div>
@@ -279,8 +290,8 @@ const I18N = {
     footer: "Mini-JEPA World Model Lab · Kolejne interaktywne lekcje pojawiają się wraz z postępem kursu.",
   },
   en: {
-    sub: "Step-by-step educational lab: building a Joint-Embedding Predictive Architecture (JEPA) from scratch in pure PyTorch.",
-    gh: "GitHub Repository →",
+    sub: "Step-by-step lab: building a JEPA world model from scratch in pure PyTorch.",
+    gh: "GitHub Repo →",
     steps: [
       ["01. Pendulum", "19D raw input", true],
       ["02. Naive JEPA", "Collapse demo", false],
