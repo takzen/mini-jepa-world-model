@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini-JEPA World Model — Interactive Lab</title>
+  <title>Mini-JEPA World Model</title>
   <style>
     :root {
       --bg: #09090b;
@@ -32,7 +32,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
@@ -40,12 +40,34 @@
     }
     h1 { margin: 0; font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; }
     .sub { color: var(--muted); margin: 4px 0 0; font-size: 0.92rem; }
+    .head-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .lang-switch button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 0;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--text);
+      color: #09090b;
+    }
     .gh-link {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       text-decoration: none;
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 6px;
       transition: border-color 0.15s, color 0.15s;
     }
@@ -182,44 +204,36 @@
   <header>
     <div>
       <h1>Mini-JEPA World Model</h1>
-      <p class="sub">Step-by-step educational implementation of a Joint-Embedding Predictive Architecture in pure PyTorch.</p>
+      <p class="sub" id="tSub"></p>
     </div>
-    <a class="gh-link" href="https://github.com/takzen/mini-jepa-world-model">GitHub Repository &rarr;</a>
+    <div class="head-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="langPl" class="active">PL</button>
+        <button id="langEn">EN</button>
+      </div>
+      <a class="gh-link" id="tGh" href="https://github.com/takzen/mini-jepa-world-model"></a>
+    </div>
   </header>
 
-  <div class="roadmap">
-    <div class="step done"><strong>01. Pendulum</strong>19D raw input</div>
-    <div class="step"><strong>02. Naive JEPA</strong>Collapse demo</div>
-    <div class="step"><strong>03. VICReg</strong>Fix collapse</div>
-    <div class="step"><strong>04. Probing</strong>State in z</div>
-    <div class="step"><strong>05. Actions</strong>P(z, u) rollout</div>
-    <div class="step"><strong>06. CEM Plan</strong>Swing-up MPC</div>
-    <div class="step"><strong>07. Shift</strong>Disturbance ID</div>
-    <div class="step"><strong>08. Benchmark</strong>PID vs MSE vs JEPA</div>
-  </div>
+  <div class="roadmap" id="roadmap"></div>
 
   <section class="card">
     <div class="card-head">
-      <h2>Lesson 1: The Environment</h2>
+      <h2 id="tL1Title"></h2>
       <span class="tag">01_pendulum.py</span>
     </div>
-    <p class="desc">
-      Every <code>50 ms</code>, the network receives a <strong>19-number vector <code>x_t</code></strong>:
-      only the first <strong>3 channels</strong> (amber) carry real physics (<code>sin &theta;, cos &theta;, &omega;/5</code>),
-      while the remaining <strong>16 channels</strong> (gray) are pure random noise.
-      In Lessons 2 and 3, JEPA will learn to discard those 16 noise channels automatically.
-    </p>
+    <p class="desc" id="tL1Desc"></p>
 
     <div class="controls">
-      <button id="btnPlay">Pause</button>
-      <button id="btnReset" class="sec">Drop (86&deg;)</button>
-      <button id="btnKick" class="sec">Push</button>
+      <button id="btnPlay"></button>
+      <button id="btnReset" class="sec"></button>
+      <button id="btnKick" class="sec"></button>
       <label>
-        Noise &sigma;:
+        <span id="tNoiseLbl"></span>
         <input id="noiseSlider" type="range" min="0" max="2" step="0.1" value="1.0" />
         <span id="noiseVal" style="font-family:ui-monospace,monospace;color:#fafafa">1.0</span>
       </label>
-      <span id="statePill" class="pill">&theta; = 1.50 rad | &omega; = 0.00</span>
+      <span id="statePill" class="pill"></span>
     </div>
 
     <div class="grid-2">
@@ -228,17 +242,77 @@
     </div>
   </section>
 
-  <footer>
-    Mini-JEPA World Model Lab &middot; New interactive lessons added as the series progresses.
-  </footer>
+  <footer id="tFooter"></footer>
 </div>
 
 <script>
+const I18N = {
+  pl: {
+    sub: "Projekt edukacyjny krok po kroku: budujemy model świata JEPA od zera w czystym PyTorch.",
+    gh: "Kod na GitHubie →",
+    steps: [
+      ["01. Wahadło", "Surowe 19 kanałów", true],
+      ["02. Naiwny JEPA", "Efekt collapse", false],
+      ["03. VICReg", "Naprawa collapse", false],
+      ["04. Sonda", "Fizyka wewnątrz z", false],
+      ["05. Akcje", "Predyktor P(z, u)", false],
+      ["06. Planer CEM", "Swing-up MPC", false],
+      ["07. Zakłócenie", "Adaptacja online", false],
+      ["08. Benchmark", "PID vs MSE vs JEPA", false],
+    ],
+    l1Title: "Lekcja 1: Środowisko (wahadło + szum)",
+    l1Desc: "Co <code>50 ms</code> sieć dostaje wektor <strong>19 liczb <code>x_t</code></strong>: tylko pierwsze <strong>3 kanały</strong> (bursztyn) to prawdziwa fizyka wahadła (<code>sin θ, cos θ, ω/5</code>), a pozostałe <strong>16 kanałów</strong> (szare) to losowy szum tła. W Lekcjach 2 i 3 nauczymy JEPA samodzielnie wycinać ten szum.",
+    pause: "Pauza",
+    play: "Start",
+    reset: "Puść (86°)",
+    kick: "Pchnij",
+    noiseLbl: "Szum σ:",
+    cPendTitle: "Układ fizyczny (wahadło 2D)",
+    cPendBottom: "θ = 0 (dół)",
+    cPendTop: "θ = ±π (góra)",
+    cObsTitle: "Surowe wejście x_t do sieci (19 kanałów)",
+    cObsSig: "3 kanały fizyki",
+    cObsNoise: "16 kanałów losowego szumu",
+    footer: "Mini-JEPA World Model Lab · Kolejne interaktywne lekcje pojawiają się wraz z postępem kursu.",
+  },
+  en: {
+    sub: "Step-by-step educational lab: building a Joint-Embedding Predictive Architecture (JEPA) from scratch in pure PyTorch.",
+    gh: "GitHub Repository →",
+    steps: [
+      ["01. Pendulum", "19D raw input", true],
+      ["02. Naive JEPA", "Collapse demo", false],
+      ["03. VICReg", "Fix collapse", false],
+      ["04. Probing", "State in z", false],
+      ["05. Actions", "P(z, u) rollout", false],
+      ["06. CEM Plan", "Swing-up MPC", false],
+      ["07. Shift", "Disturbance ID", false],
+      ["08. Benchmark", "PID vs MSE vs JEPA", false],
+    ],
+    l1Title: "Lesson 1: The Environment (pendulum + noise)",
+    l1Desc: "Every <code>50 ms</code>, the network receives a <strong>19-number vector <code>x_t</code></strong>: only the first <strong>3 channels</strong> (amber) carry real physics (<code>sin θ, cos θ, ω/5</code>), while the remaining <strong>16 channels</strong> (gray) are pure random noise. In Lessons 2 and 3, JEPA will learn to discard those 16 noise channels automatically.",
+    pause: "Pause",
+    play: "Play",
+    reset: "Drop (86°)",
+    kick: "Push",
+    noiseLbl: "Noise σ:",
+    cPendTitle: "Physical System (2D Pendulum)",
+    cPendBottom: "θ = 0 (bottom)",
+    cPendTop: "θ = ±π (top)",
+    cObsTitle: "Raw Observation Vector x_t (19 channels)",
+    cObsSig: "3 signal channels",
+    cObsNoise: "16 random noise channels",
+    footer: "Mini-JEPA World Model Lab · New interactive lessons are added as the series progresses.",
+  },
+};
+
+let lang = localStorage.getItem("jepa_lang") === "en" ? "en" : "pl";
+
 const cP = document.getElementById("cPendulum").getContext("2d");
 const cO = document.getElementById("cObs").getContext("2d");
 const pill = document.getElementById("statePill");
 const noiseSlider = document.getElementById("noiseSlider");
 const noiseVal = document.getElementById("noiseVal");
+const btnPlay = document.getElementById("btnPlay");
 
 const dt = 0.05;
 const gOverL = 9.81;
@@ -248,6 +322,40 @@ let theta = 1.5;
 let omega = 0.0;
 let playing = true;
 let noiseStd = 1.0;
+
+function applyLang() {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("langPl").classList.toggle("active", lang === "pl");
+  document.getElementById("langEn").classList.toggle("active", lang === "en");
+
+  document.getElementById("tSub").textContent = t.sub;
+  document.getElementById("tGh").textContent = t.gh;
+  document.getElementById("tL1Title").textContent = t.l1Title;
+  document.getElementById("tL1Desc").innerHTML = t.l1Desc;
+  btnPlay.textContent = playing ? t.pause : t.play;
+  document.getElementById("btnReset").textContent = t.reset;
+  document.getElementById("btnKick").textContent = t.kick;
+  document.getElementById("tNoiseLbl").textContent = t.noiseLbl;
+  document.getElementById("tFooter").textContent = t.footer;
+
+  document.getElementById("roadmap").innerHTML = t.steps
+    .map(([title, desc, done]) => `<div class="step${done ? " done" : ""}"><strong>${title}</strong>${desc}</div>`)
+    .join("");
+}
+
+document.getElementById("langPl").onclick = () => {
+  lang = "pl";
+  localStorage.setItem("jepa_lang", lang);
+  applyLang();
+  render();
+};
+document.getElementById("langEn").onclick = () => {
+  lang = "en";
+  localStorage.setItem("jepa_lang", lang);
+  applyLang();
+  render();
+};
 
 function randn() {
   let u = 0, v = 0;
@@ -269,6 +377,7 @@ function buildObs() {
 }
 
 function drawPendulum() {
+  const t = I18N[lang];
   const W = cP.canvas.width, H = cP.canvas.height;
   cP.clearRect(0, 0, W, H);
   cP.fillStyle = "#16161a";
@@ -279,16 +388,14 @@ function drawPendulum() {
   cP.fillStyle = "#e4e4e7";
   cP.font = "600 13px Inter, system-ui, sans-serif";
   cP.textAlign = "left";
-  cP.fillText("Physical System (2D Pendulum)", 16, 24);
+  cP.fillText(t.cPendTitle, 16, 24);
 
-  // Orbit circle
   cP.strokeStyle = "#27272a";
   cP.lineWidth = 1.5;
   cP.beginPath();
   cP.arc(cx, cy, R, 0, Math.PI * 2);
   cP.stroke();
 
-  // Reference vertical down
   cP.strokeStyle = "#27272a";
   cP.setLineDash([4, 4]);
   cP.beginPath();
@@ -300,7 +407,6 @@ function drawPendulum() {
   const bx = cx + R * Math.sin(theta);
   const by = cy + R * Math.cos(theta);
 
-  // Rod
   cP.strokeStyle = "#d4d4d8";
   cP.lineWidth = 4.5;
   cP.lineCap = "round";
@@ -309,13 +415,11 @@ function drawPendulum() {
   cP.lineTo(bx, by);
   cP.stroke();
 
-  // Pivot
   cP.fillStyle = "#71717a";
   cP.beginPath();
   cP.arc(cx, cy, 5, 0, Math.PI * 2);
   cP.fill();
 
-  // Bob
   cP.fillStyle = "#f59e0b";
   cP.strokeStyle = "#fafafa";
   cP.lineWidth = 2;
@@ -327,11 +431,12 @@ function drawPendulum() {
   cP.fillStyle = "#71717a";
   cP.font = "11px ui-monospace, monospace";
   cP.textAlign = "center";
-  cP.fillText("θ = 0 (bottom)", cx, cy + R + 22);
-  cP.fillText("θ = ±π (top)", cx, cy - R - 10);
+  cP.fillText(t.cPendBottom, cx, cy + R + 22);
+  cP.fillText(t.cPendTop, cx, cy - R - 10);
 }
 
 function drawObs(obs) {
+  const t = I18N[lang];
   const W = cO.canvas.width, H = cO.canvas.height;
   cO.clearRect(0, 0, W, H);
   cO.fillStyle = "#16161a";
@@ -340,14 +445,13 @@ function drawObs(obs) {
   cO.fillStyle = "#e4e4e7";
   cO.font = "600 13px Inter, system-ui, sans-serif";
   cO.textAlign = "left";
-  cO.fillText("Raw Observation Vector x_t (19 channels)", 16, 24);
+  cO.fillText(t.cObsTitle, 16, 24);
 
   const padX = 16;
   const barW = (W - 2 * padX) / obs.length;
   const midY = H * 0.54;
   const scale = 38;
 
-  // Subtle horizontal grid
   cO.strokeStyle = "#222228";
   cO.lineWidth = 1;
   [-2, -1, 1, 2].forEach(lvl => {
@@ -358,7 +462,6 @@ function drawObs(obs) {
     cO.stroke();
   });
 
-  // Zero axis
   cO.strokeStyle = "#3f3f46";
   cO.beginPath();
   cO.moveTo(padX, midY);
@@ -373,7 +476,6 @@ function drawObs(obs) {
     cO.fillRect(x, y, barW - 5, Math.max(2, Math.abs(h)));
   });
 
-  // Divider
   const divX = padX + 3 * barW;
   cO.strokeStyle = "#71717a";
   cO.setLineDash([3, 4]);
@@ -386,10 +488,10 @@ function drawObs(obs) {
   cO.font = "11px ui-monospace, monospace";
   cO.fillStyle = "#f59e0b";
   cO.textAlign = "left";
-  cO.fillText("3 signal channels", padX, H - 12);
+  cO.fillText(t.cObsSig, padX, H - 12);
   cO.fillStyle = "#a1a1aa";
   cO.textAlign = "right";
-  cO.fillText("16 random noise channels", W - padX, H - 12);
+  cO.fillText(t.cObsNoise, W - padX, H - 12);
 }
 
 function render() {
@@ -400,9 +502,9 @@ function render() {
   pill.textContent = `θ = ${wrapped.toFixed(2)} rad | ω = ${omega.toFixed(2)}`;
 }
 
-document.getElementById("btnPlay").onclick = (e) => {
+btnPlay.onclick = () => {
   playing = !playing;
-  e.target.textContent = playing ? "Pause" : "Play";
+  btnPlay.textContent = playing ? I18N[lang].pause : I18N[lang].play;
 };
 document.getElementById("btnReset").onclick = () => { theta = 1.5; omega = 0.0; render(); };
 document.getElementById("btnKick").onclick = () => { omega += 5.0; };
@@ -411,6 +513,7 @@ noiseSlider.oninput = (e) => {
   noiseVal.textContent = noiseStd.toFixed(1);
 };
 
+applyLang();
 render();
 setInterval(() => {
   if (playing) {
