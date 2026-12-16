@@ -176,6 +176,9 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.8rem;
       padding: 4px 10px;
+      min-width: 235px;
+      text-align: center;
+      white-space: nowrap;
       border-radius: 6px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -494,12 +497,17 @@ function drawObs(obs) {
   cO.fillText(t.cObsNoise, W - padX, H - 12);
 }
 
+function fmtNum(v) {
+  const s = (v >= 0 ? "+" : "") + v.toFixed(2);
+  return s.padStart(6, "\u00A0");
+}
+
 function render() {
   const obs = buildObs();
   drawPendulum();
   drawObs(obs);
   const wrapped = Math.atan2(Math.sin(theta), Math.cos(theta));
-  pill.textContent = `θ = ${wrapped.toFixed(2)} rad | ω = ${omega.toFixed(2)}`;
+  pill.textContent = `θ = ${fmtNum(wrapped)} rad | ω = ${fmtNum(omega)}`;
 }
 
 btnPlay.onclick = () => {
