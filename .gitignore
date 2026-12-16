@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.png
+*.pt
+outputs/
+.pytest_cache/
+GEMINI.md
