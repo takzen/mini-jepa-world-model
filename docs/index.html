@@ -84,9 +84,12 @@
 
     .roadmap {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 28px;
+    }
+    @media (max-width: 760px) {
+      .roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .step {
       display: block;
@@ -95,10 +98,22 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 9px 11px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--dim);
       cursor: default;
       transition: border-color 0.15s, background 0.15s;
+    }
+    .step.hw { border-style: dashed; border-color: #3f3f46; }
+    .hw-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.66rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 4px;
+      vertical-align: middle;
     }
     .step strong {
       display: block;
@@ -187,7 +202,7 @@
     #btnReset { min-width: 104px; }
     #btnL2Anim, #btnL3Anim, #btnL5Anim { min-width: 138px; }
     #btnL4Noise { min-width: 175px; }
-    #btnL7Jump { min-width: 148px; }
+    #btnL7Jump, #btnL8Jump { min-width: 148px; }
     .controls button:hover { opacity: 0.88; }
     label {
       font-size: 0.83rem;
@@ -218,6 +233,7 @@
     #l5Pill { min-width: 295px; }
     #l6Pill { min-width: 295px; }
     #l7Pill { min-width: 305px; }
+    #l8Pill { min-width: 320px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     canvas {
@@ -448,7 +464,31 @@
     </div>
     <div class="lesson-nav">
       <button id="navL7Prev"></button>
-      <button disabled id="navL7Next"></button>
+      <button id="navL7Next"></button>
+    </div>
+  </section>
+
+  <!-- LESSON 8 -->
+  <section class="card hidden" id="lesson-08">
+    <div class="card-head">
+      <h2 id="tL8Title"></h2>
+      <span class="tag">08_benchmark.py</span>
+    </div>
+    <p class="desc" id="tL8Desc"></p>
+    <div class="controls">
+      <button id="btnL8Play"></button>
+      <button id="btnL8Reset" class="sec"></button>
+      <button id="btnL8Jump" class="sec"></button>
+      <input id="l8Slider" type="range" min="0" max="219" step="1" value="0" style="flex:1;min-width:110px" />
+      <span id="l8Pill" class="pill"></span>
+    </div>
+    <div class="grid-2">
+      <canvas id="cL8Triple" width="460" height="320"></canvas>
+      <canvas id="cL8Diag" width="460" height="320"></canvas>
+    </div>
+    <div class="lesson-nav">
+      <button id="navL8Prev"></button>
+      <button disabled id="navL8Next"></button>
     </div>
   </section>
 
@@ -461,6 +501,7 @@
 <script src="data_l5.js"></script>
 <script src="data_l6.js"></script>
 <script src="data_l7.js"></script>
+<script src="data_l8.js"></script>
 <script>
 const I18N = {
   pl: {
@@ -473,8 +514,10 @@ const I18N = {
       ["04. Sonda", "Fizyka i szum", "#lesson-04"],
       ["05. Akcje", "Predyktor P(z, u)", "#lesson-05"],
       ["06. Planer CEM", "Swing-up MPC", "#lesson-06"],
-      ["07. Zakłócenie", "Adaptacja online", "#lesson-07"],
-      ["08. Benchmark", "PID vs MSE vs JEPA", null],
+      ["07. Zakłócenie", "Adaptacja online", "#lesson-07", false],
+      ["08. Benchmark", "PID vs MSE vs JEPA", "#lesson-08", false],
+      ["09. XMEGA Link", "USB/COM: PWM + ADC", null, true],
+      ["10. Fizyczny JEPA", "Model na biurku", null, true],
     ],
     l1Title: "Lekcja 1: Środowisko (wahadło + szum)",
     l1Desc: "Co <code>50 ms</code> sieć dostaje wektor <strong>19 liczb <code>x_t</code></strong>: tylko pierwsze <strong>3 kanały</strong> (bursztyn) to prawdziwa fizyka wahadła (<code>sin θ, cos θ, ω/5</code>), a pozostałe <strong>16 kanałów</strong> (szare) to losowy szum tła.",
@@ -553,6 +596,17 @@ const I18N = {
     cL7TopChart: "Błąd od pionu [deg]: Frozen (szary) vs Adaptive (bursztyn)",
     cL7BotChart: "Wykryte obciążenie u_dist [N·m] vs prawdziwe (+3.2)",
 
+    l8Title: "Lekcja 8: Finałowy Benchmark (PID vs Dekoder MSE vs Mini-JEPA)",
+    l8Desc: "Stres-test na <strong>67 kanałach</strong> (<code>3</code> fizyki + <code>64</code> kanały silnego szumu <code>σ=2.0</code>), start z dołu i skok obciążenia <code>+3.2 N·m</code> w <code>5.5 s</code>. Liniowy <strong>PID</strong> nie umie zrobić swing-up przy słabym silniku (choć z 15° od pionu radzi sobie świetnie), <strong>Dekoder MSE</strong> topi pojemność w 64 kanałach szumu, a <strong>Mini-JEPA</strong> wycina szum i trzyma pion.",
+    cL8TripleTitle: "3 kontrolery na żywo (64 kanały szumu, skok w 5.5 s)",
+    cL8RollTitle: "Rollout bez czujników [deg]: Dekoder MSE vs Mini-JEPA",
+    cL8TableTitle: "Podsumowanie metryk (ta sama sieć 6D)",
+    cL8RowR2: "Sonda fizyki R²",
+    cL8RowNoise: "Wrażliwość na 64ch szumu",
+    cL8RowRoll: "Rollout @20 kroków (1s)",
+    cL8RowCtrl: "Błąd po skoku (+3.2 N·m)",
+    cL8PidNote: "Uczciwie o PID: start z 15° od pionu -> błąd",
+
     navStart: "Początek kursu",
     navPrev1: "← Lekcja 1: Wahadło",
     navNext2: "Lekcja 2: Naiwny JEPA →",
@@ -566,8 +620,10 @@ const I18N = {
     navNext6: "Lekcja 6: Planer CEM →",
     navPrev6: "← Lekcja 6: Planer CEM",
     navNext7: "Lekcja 7: Skok fizyki →",
-    navNext8: "Lekcja 8: Benchmark (wkrótce)",
-    footer: "Mini-JEPA World Model Lab · Kolejne interaktywne lekcje pojawiają się wraz z postępem kursu.",
+    navPrev7: "← Lekcja 7: Skok fizyki",
+    navNext8: "Lekcja 8: Benchmark →",
+    navNext9: "Część 2: ATxmega HIL (wkrótce)",
+    footer: "Mini-JEPA World Model Lab · Symulacja ukończona (01–08). Kolejny etap: prawdziwy sprzęt ATxmega HIL.",
   },
   en: {
     sub: "Step-by-step lab: building a JEPA world model from scratch in pure PyTorch.",
@@ -579,8 +635,10 @@ const I18N = {
       ["04. Probing", "Physics & noise", "#lesson-04"],
       ["05. Actions", "P(z, u) rollout", "#lesson-05"],
       ["06. CEM Plan", "Swing-up MPC", "#lesson-06"],
-      ["07. Shift", "Disturbance ID", "#lesson-07"],
-      ["08. Benchmark", "PID vs MSE vs JEPA", null],
+      ["07. Shift", "Disturbance ID", "#lesson-07", false],
+      ["08. Benchmark", "PID vs MSE vs JEPA", "#lesson-08", false],
+      ["09. XMEGA Link", "USB/COM: PWM + ADC", null, true],
+      ["10. Real JEPA", "Hardware-in-Loop", null, true],
     ],
     l1Title: "Lesson 1: The Environment (pendulum + noise)",
     l1Desc: "Every <code>50 ms</code>, the network receives a <strong>19-number vector <code>x_t</code></strong>: only the first <strong>3 channels</strong> (amber) carry real physics (<code>sin θ, cos θ, ω/5</code>), while the remaining <strong>16 channels</strong> (gray) are pure random noise.",
@@ -659,6 +717,17 @@ const I18N = {
     cL7TopChart: "Upright error [deg]: Frozen (gray) vs. Adaptive (amber)",
     cL7BotChart: "Detected load u_dist [N·m] vs. true (+3.2)",
 
+    l8Title: "Lesson 8: Final Benchmark (PID vs. Decoder-MSE vs. Mini-JEPA)",
+    l8Desc: "Stress test on <strong>67 channels</strong> (<code>3</code> physics + <code>64</code> heavy noise channels <code>σ=2.0</code>), swing-up from bottom, and <code>+3.2 N·m</code> load shift at <code>5.5 s</code>. Linear <strong>PID</strong> cannot swing up under torque limits (though it handles small 15° starts well), <strong>Decoder-MSE</strong> wastes capacity on 64 noise channels, while <strong>Mini-JEPA</strong> ignores noise and stays upright.",
+    cL8TripleTitle: "3 controllers live (64 noise channels, shift at 5.5 s)",
+    cL8RollTitle: "Open-loop rollout [deg]: Decoder-MSE vs. Mini-JEPA",
+    cL8TableTitle: "Diagnostic summary (same 6D latent size)",
+    cL8RowR2: "Linear probe R²",
+    cL8RowNoise: "64ch noise sensitivity",
+    cL8RowRoll: "Rollout @20 steps (1s)",
+    cL8RowCtrl: "Post-shift error (+3.2)",
+    cL8PidNote: "Fair PID check (start 15° from top) -> err",
+
     navStart: "Start of course",
     navPrev1: "← Lesson 1: Pendulum",
     navNext2: "Lesson 2: Naive JEPA →",
@@ -672,12 +741,14 @@ const I18N = {
     navNext6: "Lesson 6: CEM Planner →",
     navPrev6: "← Lesson 6: CEM Planner",
     navNext7: "Lesson 7: Physics Shift →",
-    navNext8: "Lesson 8: Benchmark (soon)",
-    footer: "Mini-JEPA World Model Lab · New interactive lessons are added as the series progresses.",
+    navPrev7: "← Lesson 7: Physics Shift",
+    navNext8: "Lesson 8: Benchmark →",
+    navNext9: "Part 2: ATxmega HIL (soon)",
+    footer: "Mini-JEPA World Model Lab · Simulation complete (01–08). Next phase: real ATxmega hardware loop.",
   },
 };
 
-const VALID_LESSONS = ["lesson-01", "lesson-02", "lesson-03", "lesson-04", "lesson-05", "lesson-06", "lesson-07"];
+const VALID_LESSONS = ["lesson-01", "lesson-02", "lesson-03", "lesson-04", "lesson-05", "lesson-06", "lesson-07", "lesson-08"];
 let lang = localStorage.getItem("jepa_lang") === "en" ? "en" : "pl";
 const initHash = window.location.hash.slice(1);
 let activeLesson = VALID_LESSONS.includes(initHash) ? initHash : "lesson-01";
@@ -762,6 +833,15 @@ const l7Slider = document.getElementById("l7Slider");
 const l7Pill = document.getElementById("l7Pill");
 let l7Idx = 0, l7Playing = true;
 
+// Lesson 8
+const L8 = window.L8_DATA;
+const cL8Triple = setupCanvas("cL8Triple");
+const cL8Diag = setupCanvas("cL8Diag");
+const btnL8Play = document.getElementById("btnL8Play");
+const l8Slider = document.getElementById("l8Slider");
+const l8Pill = document.getElementById("l8Pill");
+let l8Idx = 0, l8Playing = true;
+
 function applyLang() {
   const t = I18N[lang];
   document.documentElement.lang = lang;
@@ -810,6 +890,12 @@ function applyLang() {
   btnL7Play.textContent = l7Playing ? t.pause : t.play;
   document.getElementById("btnL7Reset").textContent = t.restart;
   document.getElementById("btnL7Jump").textContent = t.l7Jump;
+  // L8
+  document.getElementById("tL8Title").textContent = t.l8Title;
+  document.getElementById("tL8Desc").innerHTML = t.l8Desc;
+  btnL8Play.textContent = l8Playing ? t.pause : t.play;
+  document.getElementById("btnL8Reset").textContent = t.restart;
+  document.getElementById("btnL8Jump").textContent = t.l7Jump;
 
   // Nav buttons
   document.getElementById("navL1Prev").textContent = t.navStart;
@@ -826,14 +912,17 @@ function applyLang() {
   document.getElementById("navL6Next").textContent = t.navNext7;
   document.getElementById("navL7Prev").textContent = t.navPrev6;
   document.getElementById("navL7Next").textContent = t.navNext8;
+  document.getElementById("navL8Prev").textContent = t.navPrev7;
+  document.getElementById("navL8Next").textContent = t.navNext9;
   document.getElementById("tFooter").textContent = t.footer;
 
   document.getElementById("roadmap").innerHTML = t.steps
-    .map(([title, desc, href]) => {
-      if (!href) return `<div class="step"><strong>${title}</strong>${desc}</div>`;
+    .map(([title, desc, href, isHw]) => {
+      const badge = isHw ? `<span class="hw-badge">HIL</span>` : "";
+      if (!href) return `<div class="step${isHw ? " hw" : ""}"><strong>${title}${badge}</strong>${desc}</div>`;
       const id = href.slice(1);
       const cls = "step done" + (activeLesson === id ? " active" : "");
-      return `<a class="${cls}" href="${href}" data-lesson="${id}"><strong>${title}</strong>${desc}</a>`;
+      return `<a class="${cls}" href="${href}" data-lesson="${id}"><strong>${title}${badge}</strong>${desc}</a>`;
     })
     .join("");
 
@@ -1357,6 +1446,104 @@ function renderL7() {
   drawDualChart(184, 296, t.cL7BotChart, trueLoads, "#e4e4e7", true, L7.adaptive.map(d => d.ud), "#f59e0b", -0.8, 3.8);
 }
 
+// ---------- Lesson 8 ----------
+function renderL8() {
+  if (!L8) return;
+  const t = I18N[lang], m = L8.metrics, shifted = l8Idx >= L8.shift_step;
+  const ePid = L8.err_pid[l8Idx], eDec = L8.err_dec[l8Idx], eJepa = L8.err_jepa[l8Idx];
+  l8Slider.value = l8Idx;
+  l8Pill.textContent = `t=${(l8Idx * L8.dt).toFixed(2)}s | PID:${ePid.toFixed(0).padStart(3,"\u00A0")}° | Dec:${eDec.toFixed(0).padStart(3,"\u00A0")}° | JEPA:${eJepa.toFixed(1).padStart(4,"\u00A0")}°`;
+
+  // Left: 3 pendulums side-by-side (PID | Decoder-MSE | Mini-JEPA)
+  let W = cL8Triple.logicalW, H = cL8Triple.logicalH;
+  cL8Triple.clearRect(0, 0, W, H); cL8Triple.fillStyle = "#16161a"; cL8Triple.fillRect(0, 0, W, H);
+  cL8Triple.fillStyle = "#e4e4e7"; cL8Triple.font = "600 13px Inter, system-ui, sans-serif"; cL8Triple.textAlign = "left";
+  cL8Triple.fillText(t.cL8TripleTitle, 16, 24);
+
+  const cy = H * 0.49, R = 54;
+  const cols = [
+    { x: W * 0.18, th: L8.th_pid[l8Idx], err: ePid, name: "PID", col: "#6b6b78" },
+    { x: W * 0.50, th: L8.th_dec[l8Idx], err: eDec, name: "Decoder-MSE", col: "#a1a1aa" },
+    { x: W * 0.82, th: L8.th_jepa[l8Idx], err: eJepa, name: "Mini-JEPA", col: "#f59e0b" },
+  ];
+  cols.forEach((c, idx) => {
+    if (idx > 0) {
+      const dx = W * (idx / 3);
+      cL8Triple.strokeStyle = "#27272a"; cL8Triple.beginPath(); cL8Triple.moveTo(dx, 44); cL8Triple.lineTo(dx, H - 44); cL8Triple.stroke();
+    }
+    // Goal ring at top
+    cL8Triple.strokeStyle = "rgba(250,250,250,0.35)"; cL8Triple.lineWidth = 1.5;
+    cL8Triple.beginPath(); cL8Triple.arc(c.x, cy - R, 6.5, 0, Math.PI * 2); cL8Triple.stroke();
+    drawMiniPendulum(cL8Triple, c.x, cy, R, c.th, c.col);
+    cL8Triple.font = "600 11px ui-monospace, monospace"; cL8Triple.textAlign = "center";
+    cL8Triple.fillStyle = c.col === "#6b6b78" ? "#a1a1aa" : c.col;
+    cL8Triple.fillText(c.name, c.x, cy + R + 24);
+    cL8Triple.fillStyle = "#d4d4d8";
+    cL8Triple.fillText(`${c.err.toFixed(1)}°`, c.x, cy + R + 40);
+  });
+
+  cL8Triple.fillStyle = shifted ? "rgba(245, 158, 11, 0.12)" : "#111114";
+  cL8Triple.strokeStyle = shifted ? "#f59e0b" : "#27272a"; cL8Triple.lineWidth = 1;
+  cL8Triple.fillRect(16, H - 36, W - 32, 24); cL8Triple.strokeRect(16, H - 36, W - 32, 24);
+  cL8Triple.fillStyle = shifted ? "#f59e0b" : "#a1a1aa";
+  cL8Triple.font = "600 11px ui-monospace, monospace"; cL8Triple.textAlign = "center";
+  cL8Triple.fillText(shifted ? t.cL7ShiftBadge : "Nominal (64ch noise, t < 5.5s)", W * 0.5, H - 20);
+
+  // Right: Top = Open-loop rollout angle error (1..30 steps), Bottom = clean summary table
+  W = cL8Diag.logicalW; H = cL8Diag.logicalH;
+  cL8Diag.clearRect(0, 0, W, H); cL8Diag.fillStyle = "#16161a"; cL8Diag.fillRect(0, 0, W, H);
+  const padL = 44, padR = 16, yTop = 30, yBot = 148, cw = W - padL - padR, ch = yBot - yTop;
+  const maxErr = Math.max(30, ...L8.rollout_dec, ...L8.rollout_jepa) * 1.1;
+
+  cL8Diag.fillStyle = "#e4e4e7"; cL8Diag.font = "600 11.5px Inter, system-ui, sans-serif"; cL8Diag.textAlign = "left";
+  cL8Diag.fillText(t.cL8RollTitle, padL, 20);
+  cL8Diag.strokeStyle = "#222228"; cL8Diag.lineWidth = 1; cL8Diag.strokeRect(padL, yTop, cw, ch);
+  cL8Diag.fillStyle = "#a1a1aa"; cL8Diag.font = "10px ui-monospace, monospace"; cL8Diag.textAlign = "right";
+  cL8Diag.fillText(`${Math.round(maxErr)}°`, padL - 5, yTop + 9);
+  cL8Diag.fillText("0°", padL - 5, yBot);
+
+  [[L8.rollout_dec, "#a1a1aa", true], [L8.rollout_jepa, "#f59e0b", false]].forEach(([arr, col, dashed]) => {
+    cL8Diag.strokeStyle = col; cL8Diag.lineWidth = 2.2; cL8Diag.setLineDash(dashed ? [4, 4] : []);
+    cL8Diag.beginPath();
+    arr.forEach((v, i) => {
+      const x = padL + (i / (arr.length - 1)) * cw;
+      const y = yBot - (v / maxErr) * ch;
+      i === 0 ? cL8Diag.moveTo(x, y) : cL8Diag.lineTo(x, y);
+    });
+    cL8Diag.stroke(); cL8Diag.setLineDash([]);
+  });
+  cL8Diag.font = "10.5px ui-monospace, monospace"; cL8Diag.textAlign = "left";
+  cL8Diag.fillStyle = "#a1a1aa"; cL8Diag.fillText("-- Decoder-MSE", padL + 8, yTop + 14);
+  cL8Diag.fillStyle = "#f59e0b"; cL8Diag.fillText("— Mini-JEPA", padL + 8, yTop + 28);
+
+  // Bottom table
+  const ty = 176;
+  cL8Diag.fillStyle = "#e4e4e7"; cL8Diag.font = "600 11.5px Inter, system-ui, sans-serif"; cL8Diag.textAlign = "left";
+  cL8Diag.fillText(t.cL8TableTitle, 16, ty);
+  cL8Diag.font = "600 10.5px ui-monospace, monospace"; cL8Diag.textAlign = "right";
+  cL8Diag.fillStyle = "#a1a1aa"; cL8Diag.fillText("Decoder-MSE", W - 110, ty);
+  cL8Diag.fillStyle = "#f59e0b"; cL8Diag.fillText("Mini-JEPA", W - 16, ty);
+
+  const rows = [
+    [t.cL8RowR2, m.dec_r2.toFixed(3), m.jepa_r2.toFixed(3)],
+    [t.cL8RowNoise, m.dec_noise.toFixed(3), m.jepa_noise.toFixed(3)],
+    [t.cL8RowRoll, `${m.dec_err20.toFixed(1)}°`, `${m.jepa_err20.toFixed(1)}°`],
+    [t.cL8RowCtrl, `${m.dec_post.toFixed(1)}°`, `${m.jepa_post.toFixed(1)}°`],
+  ];
+  rows.forEach(([label, vDec, vJepa], idx) => {
+    const ry = ty + 24 + idx * 24;
+    cL8Diag.strokeStyle = "#222228"; cL8Diag.beginPath(); cL8Diag.moveTo(16, ry - 14); cL8Diag.lineTo(W - 16, ry - 14); cL8Diag.stroke();
+    cL8Diag.font = "11px Inter, system-ui, sans-serif"; cL8Diag.textAlign = "left"; cL8Diag.fillStyle = "#d4d4d8";
+    cL8Diag.fillText(label, 16, ry);
+    cL8Diag.font = "600 11px ui-monospace, monospace"; cL8Diag.textAlign = "right";
+    cL8Diag.fillStyle = "#a1a1aa"; cL8Diag.fillText(vDec, W - 110, ry);
+    cL8Diag.fillStyle = "#f59e0b"; cL8Diag.fillText(vJepa, W - 16, ry);
+  });
+
+  cL8Diag.fillStyle = "#a1a1aa"; cL8Diag.font = "10.5px ui-monospace, monospace"; cL8Diag.textAlign = "left";
+  cL8Diag.fillText(`${t.cL8PidNote} ${m.pid_near_post.toFixed(1)}°`, 16, H - 12);
+}
+
 function renderAll() {
   if (activeLesson === "lesson-01") renderL1();
   if (activeLesson === "lesson-02") renderL2();
@@ -1365,6 +1552,7 @@ function renderAll() {
   if (activeLesson === "lesson-05") renderL5();
   if (activeLesson === "lesson-06") renderL6();
   if (activeLesson === "lesson-07") renderL7();
+  if (activeLesson === "lesson-08") renderL8();
 }
 
 // --- Events ---
@@ -1394,6 +1582,11 @@ document.getElementById("btnL7Reset").onclick = () => { l7Idx = 0; renderL7(); }
 document.getElementById("btnL7Jump").onclick = () => { l7Idx = Math.max(0, L7.shift_step - 10); renderL7(); };
 l7Slider.oninput = (e) => { l7Idx = parseInt(e.target.value, 10); renderL7(); };
 
+btnL8Play.onclick = () => { l8Playing = !l8Playing; btnL8Play.textContent = l8Playing ? I18N[lang].pause : I18N[lang].play; };
+document.getElementById("btnL8Reset").onclick = () => { l8Idx = 0; renderL8(); };
+document.getElementById("btnL8Jump").onclick = () => { l8Idx = Math.max(0, L8.shift_step - 10); renderL8(); };
+l8Slider.oninput = (e) => { l8Idx = parseInt(e.target.value, 10); renderL8(); };
+
 // Lesson nav
 document.getElementById("navL1Next").onclick = () => selectLesson("lesson-02");
 document.getElementById("navL2Prev").onclick = () => selectLesson("lesson-01");
@@ -1407,6 +1600,8 @@ document.getElementById("navL5Next").onclick = () => selectLesson("lesson-06");
 document.getElementById("navL6Prev").onclick = () => selectLesson("lesson-05");
 document.getElementById("navL6Next").onclick = () => selectLesson("lesson-07");
 document.getElementById("navL7Prev").onclick = () => selectLesson("lesson-06");
+document.getElementById("navL7Next").onclick = () => selectLesson("lesson-08");
+document.getElementById("navL8Prev").onclick = () => selectLesson("lesson-07");
 
 selectLesson(activeLesson);
 
@@ -1434,6 +1629,7 @@ setInterval(() => {
   }
   if (activeLesson === "lesson-06" && L6 && l6Playing) { l6Idx = (l6Idx + 1) % L6.frames.length; renderL6(); }
   if (activeLesson === "lesson-07" && L7 && l7Playing) { l7Idx = (l7Idx + 1) % L7.frozen.length; renderL7(); }
+  if (activeLesson === "lesson-08" && L8 && l8Playing) { l8Idx = (l8Idx + 1) % L8.th_jepa.length; renderL8(); }
 }, 50);
 </script>
 </body>

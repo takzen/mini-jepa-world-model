@@ -22,9 +22,11 @@ Each lesson is one small, self-contained script (~35-70 lines) introducing a sin
 | **05** | `05_action_model.py` | Action-conditioned predictor `P(z_t, u_t)` + multi-step rollout loss (`K=5`) | Stable 15-20 step open-loop latent rollouts without sensor feedback | Done |
 | **06** | `06_planner_cem.py` | Latent-space **CEM** planner (receding-horizon MPC) | Underactuated swing-up and upright stabilization purely in latent space | Done |
 | **07** | `07_physics_shift.py` | Sudden physical shift (load torque + friction) + online latent disturbance observer | Frozen model falls; low-dimensional online adaptation holds upright | Done |
-| **08** | `08_benchmark.py` | Head-to-head comparison: **PID** vs. **Input-Space MSE Decoder** vs. **Mini-JEPA** | Robustness to distractor noise, rollout consistency, control error | Next |
+| **08** | `08_benchmark.py` | Head-to-head comparison: **PID** vs. **Input-Space MSE Decoder** vs. **Mini-JEPA** | Robustness to distractor noise, rollout consistency, control error | Done |
 
 ## Part 3: Hardware-in-the-Loop (Real Desk Plant)
 
-- **Target hardware:** `ATxmega256A3BU Xplained` board over USB/COM (PWM LED/heater actuator + 12-bit ADC light/NTC thermistor sensor).
-- **Goal:** Transfer the Mini-JEPA world model and latent planner from simulation onto a real physical sensor/actuator loop with real measurement noise and thermal/optical inertia.
+| Lesson | File | New Concept | What We Verify | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| **09** | `09_xmega_link.py` | Real-time USB/COM bridge to `ATxmega256A3BU Xplained` (PWM LED actuator + 12-bit ADC light sensor) | Stable 20 Hz closed-loop telemetry and real sensor noise capture | Next |
+| **10** | `10_real_jepa.py` | Train Mini-JEPA + latent CEM planner on real captured hardware trajectories | Closed-loop control on the physical desk loop + live hand/lamp disturbance rejection | Planned |

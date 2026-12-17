@@ -15,7 +15,9 @@ A step-by-step educational lab for building a **Joint-Embedding Predictive Archi
 | 5 | `05_action_model.py` | Action-conditioned predictor `P(z_t, u_t)` + multi-step rollouts | Done |
 | 6 | `06_planner_cem.py` | Latent-space CEM planner (underactuated swing-up MPC) | Done |
 | 7 | `07_physics_shift.py` | Sudden physical shift + online latent disturbance observer | Done |
-| 8 | `08_benchmark.py` | Benchmark: PID vs. input-space MSE decoder vs. Mini-JEPA | Next |
+| 8 | `08_benchmark.py` | Benchmark: PID vs. input-space MSE decoder vs. Mini-JEPA | Done |
+| 9 | `09_xmega_link.py` | Hardware-in-the-Loop link to ATxmega256A3BU Xplained (USB/COM: PWM + 12-bit ADC) | Next |
+| 10 | `10_real_jepa.py` | Mini-JEPA world model & latent MPC running on the real physical LED/light loop | Planned |
 
 ## Setup
 
