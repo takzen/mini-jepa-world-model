@@ -185,8 +185,9 @@
       border: 1px solid var(--border-hi);
     }
     #btnReset { min-width: 104px; }
-    #btnL2Anim, #btnL3Anim { min-width: 138px; }
+    #btnL2Anim, #btnL3Anim, #btnL5Anim { min-width: 138px; }
     #btnL4Noise { min-width: 175px; }
+    #btnL7Jump { min-width: 148px; }
     .controls button:hover { opacity: 0.88; }
     label {
       font-size: 0.83rem;
@@ -194,7 +195,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-left: 6px;
+      margin-left: 4px;
     }
     input[type="range"] { accent-color: var(--accent); cursor: pointer; }
     .pill {
@@ -214,6 +215,9 @@
     #l2Pill { min-width: 278px; }
     #l3Pill { min-width: 316px; }
     #l4Pill { min-width: 300px; }
+    #l5Pill { min-width: 295px; }
+    #l6Pill { min-width: 295px; }
+    #l7Pill { min-width: 305px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     canvas {
@@ -277,7 +281,6 @@
       <span class="tag">01_pendulum.py</span>
     </div>
     <p class="desc" id="tL1Desc"></p>
-
     <div class="controls">
       <button id="btnPlay"></button>
       <button id="btnReset" class="sec"></button>
@@ -289,12 +292,10 @@
       </label>
       <span id="statePill" class="pill"></span>
     </div>
-
     <div class="grid-2">
       <canvas id="cPendulum" width="460" height="320"></canvas>
       <canvas id="cObs" width="460" height="320"></canvas>
     </div>
-
     <div class="lesson-nav">
       <button disabled id="navL1Prev"></button>
       <button id="navL1Next"></button>
@@ -308,7 +309,6 @@
       <span class="tag">02_naive_jepa.py</span>
     </div>
     <p class="desc" id="tL2Desc"></p>
-
     <div class="controls">
       <button id="btnL2Anim"></button>
       <label>
@@ -318,12 +318,10 @@
       </label>
       <span id="l2Pill" class="pill"></span>
     </div>
-
     <div class="grid-2">
       <canvas id="cL2Curves" width="460" height="320"></canvas>
       <canvas id="cL2Live" width="460" height="320"></canvas>
     </div>
-
     <div class="lesson-nav">
       <button id="navL2Prev"></button>
       <button id="navL2Next"></button>
@@ -337,7 +335,6 @@
       <span class="tag">03_vicreg.py</span>
     </div>
     <p class="desc" id="tL3Desc"></p>
-
     <div class="controls">
       <button id="btnL3Anim"></button>
       <label>
@@ -347,12 +344,10 @@
       </label>
       <span id="l3Pill" class="pill"></span>
     </div>
-
     <div class="grid-2">
       <canvas id="cL3Curves" width="460" height="320"></canvas>
       <canvas id="cL3Live" width="460" height="320"></canvas>
     </div>
-
     <div class="lesson-nav">
       <button id="navL3Prev"></button>
       <button id="navL3Next"></button>
@@ -366,21 +361,94 @@
       <span class="tag">04_probe_and_noise.py</span>
     </div>
     <p class="desc" id="tL4Desc"></p>
-
     <div class="controls">
       <button id="btnL4Play"></button>
       <button id="btnL4Noise" class="sec"></button>
       <span id="l4Pill" class="pill"></span>
     </div>
-
     <div class="grid-2">
       <canvas id="cL4Probe" width="460" height="320"></canvas>
       <canvas id="cL4Noise" width="460" height="320"></canvas>
     </div>
-
     <div class="lesson-nav">
       <button id="navL4Prev"></button>
-      <button disabled id="navL4Next"></button>
+      <button id="navL4Next"></button>
+    </div>
+  </section>
+
+  <!-- LESSON 5 -->
+  <section class="card hidden" id="lesson-05">
+    <div class="card-head">
+      <h2 id="tL5Title"></h2>
+      <span class="tag">05_action_model.py</span>
+    </div>
+    <p class="desc" id="tL5Desc"></p>
+    <div class="controls">
+      <button id="btnL5Anim"></button>
+      <label>
+        <span id="tL5StepLbl"></span>
+        <input id="l5Slider" type="range" min="0" max="25" step="1" value="0" />
+        <span id="l5StepVal" style="font-family:ui-monospace,monospace;color:#fafafa;min-width:24px;display:inline-block">0</span>
+      </label>
+      <span id="l5Pill" class="pill"></span>
+    </div>
+    <div class="grid-2">
+      <canvas id="cL5Curves" width="460" height="320"></canvas>
+      <canvas id="cL5Live" width="460" height="320"></canvas>
+    </div>
+    <div class="lesson-nav">
+      <button id="navL5Prev"></button>
+      <button id="navL5Next"></button>
+    </div>
+  </section>
+
+  <!-- LESSON 6 -->
+  <section class="card hidden" id="lesson-06">
+    <div class="card-head">
+      <h2 id="tL6Title"></h2>
+      <span class="tag">06_planner_cem.py</span>
+    </div>
+    <p class="desc" id="tL6Desc"></p>
+    <div class="controls">
+      <button id="btnL6Play"></button>
+      <button id="btnL6Reset" class="sec"></button>
+      <label style="flex:1;min-width:140px">
+        <span id="tL6TimeLbl"></span>
+        <input id="l6Slider" type="range" min="0" max="119" step="1" value="0" style="flex:1" />
+      </label>
+      <span id="l6Pill" class="pill"></span>
+    </div>
+    <div class="grid-2">
+      <canvas id="cL6Pend" width="460" height="320"></canvas>
+      <canvas id="cL6Charts" width="460" height="320"></canvas>
+    </div>
+    <div class="lesson-nav">
+      <button id="navL6Prev"></button>
+      <button id="navL6Next"></button>
+    </div>
+  </section>
+
+  <!-- LESSON 7 -->
+  <section class="card hidden" id="lesson-07">
+    <div class="card-head">
+      <h2 id="tL7Title"></h2>
+      <span class="tag">07_physics_shift.py</span>
+    </div>
+    <p class="desc" id="tL7Desc"></p>
+    <div class="controls">
+      <button id="btnL7Play"></button>
+      <button id="btnL7Reset" class="sec"></button>
+      <button id="btnL7Jump" class="sec"></button>
+      <input id="l7Slider" type="range" min="0" max="219" step="1" value="0" style="flex:1;min-width:110px" />
+      <span id="l7Pill" class="pill"></span>
+    </div>
+    <div class="grid-2">
+      <canvas id="cL7Dual" width="460" height="320"></canvas>
+      <canvas id="cL7Charts" width="460" height="320"></canvas>
+    </div>
+    <div class="lesson-nav">
+      <button id="navL7Prev"></button>
+      <button disabled id="navL7Next"></button>
     </div>
   </section>
 
@@ -390,6 +458,9 @@
 <script src="data_l2.js"></script>
 <script src="data_l3.js"></script>
 <script src="data_l4.js"></script>
+<script src="data_l5.js"></script>
+<script src="data_l6.js"></script>
+<script src="data_l7.js"></script>
 <script>
 const I18N = {
   pl: {
@@ -400,9 +471,9 @@ const I18N = {
       ["02. Naiwny JEPA", "Efekt collapse", "#lesson-02"],
       ["03. VICReg", "Naprawa collapse", "#lesson-03"],
       ["04. Sonda", "Fizyka i szum", "#lesson-04"],
-      ["05. Akcje", "Predyktor P(z, u)", null],
-      ["06. Planer CEM", "Swing-up MPC", null],
-      ["07. Zakłócenie", "Adaptacja online", null],
+      ["05. Akcje", "Predyktor P(z, u)", "#lesson-05"],
+      ["06. Planer CEM", "Swing-up MPC", "#lesson-06"],
+      ["07. Zakłócenie", "Adaptacja online", "#lesson-07"],
       ["08. Benchmark", "PID vs MSE vs JEPA", null],
     ],
     l1Title: "Lekcja 1: Środowisko (wahadło + szum)",
@@ -410,6 +481,7 @@ const I18N = {
     pause: "Pauza",
     play: "Start",
     reset: "Puść (86°)",
+    restart: "Od nowa",
     kick: "Pchnij",
     noiseLbl: "Szum σ:",
     cPendTitle: "Układ fizyczny (wahadło 2D)",
@@ -436,7 +508,6 @@ const I18N = {
     l3Desc: "Dokładamy 2 proste kary na wyjście enkodera: <strong>Variance</strong> (każdy kanał <code>z</code> ma mieć rozrzut <code>std ≥ 1.0</code>) oraz <strong>Covariance</strong> (kanały nie mogą kopiować siebie nawzajem). Oszustwo przestaje się opłacać i 4 kanały <code>z</code> zaczynają płynnie śledzić ruch wahadła.",
     l3AnimStart: "Animuj trening",
     cL3CurveTitle: "Rozrzut wyjścia std(z): Naiwny vs VICReg",
-    cL3Target: "Cel γ = 1.0",
     cL3VicLbl: "VICReg JEPA (stabilny)",
     cL3NaiveLbl: "Naiwny JEPA (collapse)",
     cL3LiveTitle: "Wyjście VICReg z (bursztyn) vs Naiwny (szary)",
@@ -454,6 +525,34 @@ const I18N = {
     cL4BotVic: "VICReg z (stabilne!)",
     cL4BotNaive: "Naiwny z (skacze z szumem)",
 
+    l5Title: "Lekcja 5: Model świata z akcjami P(z, u) i rollout K=5",
+    l5Desc: "Dokładamy sterowanie silnikiem <code>u_t ∈ [-6, +6]</code>. Jeśli uczysz predyktor tylko na 1 krok (<code>K=1</code>), drobne błędy kumulują się w pętli otwartej. Trening 5-krokowy (<code>K=5</code>) sprawia, że model potrafi symulować ruch przez <strong>1.25 s bez zaglądania w czujniki</strong>.",
+    l5AnimStart: "Animuj rollout",
+    l5StepLbl: "Krok k:",
+    cL5CurveTitle: "Błąd w pętli otwartej (log MSE): K=1 vs K=5",
+    cL5K1: "K=1 (uczenie 1-krokowe)",
+    cL5K5: "K=5 (rollout 5 kroków)",
+    cL5LiveTitle: "Symulacja bez czujników: Prawdziwe vs K=1 vs K=5",
+    cL5Legend: "Szare = prawda | Przerywane = K=1 | Bursztyn = K=5",
+
+    l6Title: "Lekcja 6: Planer CEM (Swing-Up MPC w przestrzeni z)",
+    l6Desc: "Silnik jest słabszy niż grawitacja (<code>u_max = 6.0 &lt; 9.81</code>), więc nie da się podnieść wahadła siłą. Planer <strong>CEM</strong> co 50 ms losuje 384 scenariusze w przestrzeni <code>z</code> (jasna przerywana „wyobraźnia” na 0.75 s w przód) i sam wymyśla rozbujanie do pionu.",
+    l6TimeLbl: "Czas:",
+    cL6PendTitle: "Wahadło + wyobraźnia planera CEM (15 kroków w przód)",
+    cL6Legend: "Cel na górze | Przerywana = wyobraźnia z | Strzałka = moment u",
+    cL6TopChart: "Błąd od pionu [deg] (0° = idealnie w górze)",
+    cL6BotChart: "Zadany moment silnika u(t) [N·m]",
+
+    l7Title: "Lekcja 7: Nagły skok fizyki i obserwator zakłócenia w z",
+    l7Desc: "W <code>t = 5.5 s</code> nagle uderza stałe obciążenie (<code>+3.2 N·m</code>), cięższa grawitacja (<code>+22%</code>) i <code>7x</code> większe tarcie. <strong>Frozen JEPA</strong> spada, a <strong>Adaptive JEPA</strong> (tylko 7 parametrów adaptacji, zamrożona fizyka) samo wykrywa obciążenie z przestrzeni <code>z</code> i trzyma pion!",
+    l7Jump: "Skocz do skoku (5.0s)",
+    cL7DualTitle: "Zamknięta pętla: Frozen (lewo) vs Adaptive (prawo)",
+    cL7FrozenLbl: "Frozen JEPA",
+    cL7AdaptLbl: "Adaptive JEPA",
+    cL7ShiftBadge: "SKOK FIZYKI: +3.2 N·m",
+    cL7TopChart: "Błąd od pionu [deg]: Frozen (szary) vs Adaptive (bursztyn)",
+    cL7BotChart: "Wykryte obciążenie u_dist [N·m] vs prawdziwe (+3.2)",
+
     navStart: "Początek kursu",
     navPrev1: "← Lekcja 1: Wahadło",
     navNext2: "Lekcja 2: Naiwny JEPA →",
@@ -461,7 +560,13 @@ const I18N = {
     navNext3: "Lekcja 3: VICReg →",
     navPrev3: "← Lekcja 3: VICReg",
     navNext4: "Lekcja 4: Sonda i szum →",
-    navNext5: "Lekcja 5: wkrótce",
+    navPrev4: "← Lekcja 4: Sonda i szum",
+    navNext5: "Lekcja 5: Akcje P(z, u) →",
+    navPrev5: "← Lekcja 5: Akcje P(z, u)",
+    navNext6: "Lekcja 6: Planer CEM →",
+    navPrev6: "← Lekcja 6: Planer CEM",
+    navNext7: "Lekcja 7: Skok fizyki →",
+    navNext8: "Lekcja 8: Benchmark (wkrótce)",
     footer: "Mini-JEPA World Model Lab · Kolejne interaktywne lekcje pojawiają się wraz z postępem kursu.",
   },
   en: {
@@ -472,9 +577,9 @@ const I18N = {
       ["02. Naive JEPA", "Collapse demo", "#lesson-02"],
       ["03. VICReg", "Fix collapse", "#lesson-03"],
       ["04. Probing", "Physics & noise", "#lesson-04"],
-      ["05. Actions", "P(z, u) rollout", null],
-      ["06. CEM Plan", "Swing-up MPC", null],
-      ["07. Shift", "Disturbance ID", null],
+      ["05. Actions", "P(z, u) rollout", "#lesson-05"],
+      ["06. CEM Plan", "Swing-up MPC", "#lesson-06"],
+      ["07. Shift", "Disturbance ID", "#lesson-07"],
       ["08. Benchmark", "PID vs MSE vs JEPA", null],
     ],
     l1Title: "Lesson 1: The Environment (pendulum + noise)",
@@ -482,6 +587,7 @@ const I18N = {
     pause: "Pause",
     play: "Play",
     reset: "Drop (86°)",
+    restart: "Restart",
     kick: "Push",
     noiseLbl: "Noise σ:",
     cPendTitle: "Physical System (2D Pendulum)",
@@ -508,15 +614,14 @@ const I18N = {
     l3Desc: "We add 2 simple penalties on encoder outputs: <strong>Variance</strong> (keep every channel's <code>std ≥ 1.0</code>) and <strong>Covariance</strong> (prevent duplicate channels). Cheating is now blocked, and the 4 latent channels <code>z</code> smoothly track the pendulum.",
     l3AnimStart: "Animate training",
     cL3CurveTitle: "Latent spread std(z): Naive vs. VICReg",
-    cL3Target: "Target γ = 1.0",
     cL3VicLbl: "VICReg JEPA (stable)",
     cL3NaiveLbl: "Naive JEPA (collapsed)",
     cL3LiveTitle: "VICReg z (amber) vs. Naive z (gray) during swing",
     cL3StatusOk: "No collapse: smooth latent signal despite 16 noise channels",
     cL3StatusEarly: "Early training: VICReg expands latent spread",
 
-    l4Title: "Lesson 4: Proof — Linear Probe & Noise Resampling Test",
-    l4Desc: "Left: a simple linear regression decodes pendulum angle from the 4D latent <code>z</code> (Naive <code>R² = 0.08</code> vs. VICReg <code>R² = 0.99</code>). Right: the pendulum is frozen while clicking <strong>Resample 16D noise</strong> replaces all 16 noise channels — watch VICReg's <code>z</code> barely budge!",
+    l4Title: "Lesson 4: Proof (Linear Probe & Noise Resampling Test)",
+    l4Desc: "Left: a simple linear regression decodes pendulum angle from the 4D latent <code>z</code> (Naive <code>R² = 0.08</code> vs. VICReg <code>R² = 0.99</code>). Right: the pendulum is frozen while clicking <strong>Resample 16D noise</strong> replaces all 16 noise channels. Watch VICReg's <code>z</code> barely budge!",
     l4NoiseBtn: "Resample 16D noise",
     cL4ProbeTitle: "Linear probe: true (gray) vs. decoded from z (color)",
     cL4NaiveSub: "Naive JEPA",
@@ -526,6 +631,34 @@ const I18N = {
     cL4BotVic: "VICReg z (rock solid!)",
     cL4BotNaive: "Naive z (jumps with noise)",
 
+    l5Title: "Lesson 5: Action-Conditioned World Model P(z, u) & K=5 Rollout",
+    l5Desc: "We add motor torque <code>u_t ∈ [-6, +6]</code>. Training only 1-step predictions (<code>K=1</code>) compounds errors during open-loop rollouts. Training 5-step rollouts (<code>K=5</code>) keeps the world model accurate for <strong>1.25 s without sensor feedback</strong>.",
+    l5AnimStart: "Animate rollout",
+    l5StepLbl: "Step k:",
+    cL5CurveTitle: "Open-loop error (log MSE): K=1 vs. K=5",
+    cL5K1: "K=1 (1-step training)",
+    cL5K5: "K=5 (5-step rollout)",
+    cL5LiveTitle: "Open-loop imagination (no sensors): True vs. K=1 vs. K=5",
+    cL5Legend: "Gray = true | Dashed = K=1 | Amber = K=5",
+
+    l6Title: "Lesson 6: Latent CEM Planner (Underactuated Swing-Up MPC)",
+    l6Desc: "The motor is weaker than gravity (<code>u_max = 6.0 &lt; 9.81</code>), so brute-force lifting fails. Every 50 ms, <strong>CEM</strong> rolls out 384 imagined action sequences in latent space <code>z</code> (dotted future trail over 0.75 s) and discovers swing-up and upright balance.",
+    l6TimeLbl: "Time:",
+    cL6PendTitle: "Pendulum + CEM imagined trajectory (15 steps ahead)",
+    cL6Legend: "Goal at top | Dotted = imagined z | Arrow = torque u",
+    cL6TopChart: "Upright error [deg] (0° = upright)",
+    cL6BotChart: "Applied motor torque u(t) [N·m]",
+
+    l7Title: "Lesson 7: Sudden Physics Shift & Online Latent Disturbance Observer",
+    l7Desc: "At <code>t = 5.5 s</code>, an unseen constant load torque (<code>+3.2 N·m</code>), <code>+22%</code> gravity, and <code>7x</code> friction hit the plant. <strong>Frozen JEPA</strong> falls, while <strong>Adaptive JEPA</strong> (just 7 online parameters, frozen physics weights) identifies the load in latent space and holds upright!",
+    l7Jump: "Jump to shift (5.0s)",
+    cL7DualTitle: "Closed-loop test: Frozen (left) vs. Adaptive (right)",
+    cL7FrozenLbl: "Frozen JEPA",
+    cL7AdaptLbl: "Adaptive JEPA",
+    cL7ShiftBadge: "PHYSICS SHIFT: +3.2 N·m",
+    cL7TopChart: "Upright error [deg]: Frozen (gray) vs. Adaptive (amber)",
+    cL7BotChart: "Detected load u_dist [N·m] vs. true (+3.2)",
+
     navStart: "Start of course",
     navPrev1: "← Lesson 1: Pendulum",
     navNext2: "Lesson 2: Naive JEPA →",
@@ -533,16 +666,23 @@ const I18N = {
     navNext3: "Lesson 3: VICReg →",
     navPrev3: "← Lesson 3: VICReg",
     navNext4: "Lesson 4: Probe & Noise →",
-    navNext5: "Lesson 5: coming soon",
+    navPrev4: "← Lesson 4: Probe & Noise",
+    navNext5: "Lesson 5: Actions P(z, u) →",
+    navPrev5: "← Lesson 5: Actions P(z, u)",
+    navNext6: "Lesson 6: CEM Planner →",
+    navPrev6: "← Lesson 6: CEM Planner",
+    navNext7: "Lesson 7: Physics Shift →",
+    navNext8: "Lesson 8: Benchmark (soon)",
     footer: "Mini-JEPA World Model Lab · New interactive lessons are added as the series progresses.",
   },
 };
 
-const VALID_LESSONS = ["lesson-01", "lesson-02", "lesson-03", "lesson-04"];
+const VALID_LESSONS = ["lesson-01", "lesson-02", "lesson-03", "lesson-04", "lesson-05", "lesson-06", "lesson-07"];
 let lang = localStorage.getItem("jepa_lang") === "en" ? "en" : "pl";
 const initHash = window.location.hash.slice(1);
 let activeLesson = VALID_LESSONS.includes(initHash) ? initHash : "lesson-01";
 
+// HiDPI crisp canvas setup (always at least 2x pixel density -> razor sharp on Windows 125%/150%/4K)
 function setupCanvas(id, logicalW = 460, logicalH = 320) {
   const el = document.getElementById(id);
   const dpr = Math.max(window.devicePixelRatio || 1, 2);
@@ -555,7 +695,7 @@ function setupCanvas(id, logicalW = 460, logicalH = 320) {
   return ctx;
 }
 
-// --- Lesson 1 state ---
+// Lesson 1
 const cP = setupCanvas("cPendulum");
 const cO = setupCanvas("cObs");
 const pill = document.getElementById("statePill");
@@ -565,7 +705,7 @@ const btnPlay = document.getElementById("btnPlay");
 const dt = 0.05, gOverL = 9.81, damping = 0.05;
 let theta = 1.5, omega = 0.0, playing = true, noiseStd = 1.0;
 
-// --- Lesson 2 state ---
+// Lesson 2
 const L2 = window.L2_DATA;
 const cL2Curves = setupCanvas("cL2Curves");
 const cL2Live = setupCanvas("cL2Live");
@@ -575,7 +715,7 @@ const l2Pill = document.getElementById("l2Pill");
 const btnL2Anim = document.getElementById("btnL2Anim");
 let l2SnapIdx = 0, l2SwingIdx = 0, l2Animating = false, l2AnimCounter = 0;
 
-// --- Lesson 3 state ---
+// Lesson 3
 const L3 = window.L3_DATA;
 const cL3Curves = setupCanvas("cL3Curves");
 const cL3Live = setupCanvas("cL3Live");
@@ -585,7 +725,7 @@ const l3Pill = document.getElementById("l3Pill");
 const btnL3Anim = document.getElementById("btnL3Anim");
 let l3SnapIdx = 11, l3SwingIdx = 0, l3Animating = false, l3AnimCounter = 0;
 
-// --- Lesson 4 state ---
+// Lesson 4
 const L4 = window.L4_DATA;
 const cL4Probe = setupCanvas("cL4Probe");
 const cL4Noise = setupCanvas("cL4Noise");
@@ -593,6 +733,34 @@ const btnL4Play = document.getElementById("btnL4Play");
 const btnL4Noise = document.getElementById("btnL4Noise");
 const l4Pill = document.getElementById("l4Pill");
 let l4Playing = true, l4SwingIdx = 0, l4NoiseIdx = 0;
+
+// Lesson 5
+const L5 = window.L5_DATA;
+const cL5Curves = setupCanvas("cL5Curves");
+const cL5Live = setupCanvas("cL5Live");
+const btnL5Anim = document.getElementById("btnL5Anim");
+const l5Slider = document.getElementById("l5Slider");
+const l5StepVal = document.getElementById("l5StepVal");
+const l5Pill = document.getElementById("l5Pill");
+let l5Step = 0, l5Animating = true, l5Tick = 0;
+
+// Lesson 6
+const L6 = window.L6_DATA;
+const cL6Pend = setupCanvas("cL6Pend");
+const cL6Charts = setupCanvas("cL6Charts");
+const btnL6Play = document.getElementById("btnL6Play");
+const l6Slider = document.getElementById("l6Slider");
+const l6Pill = document.getElementById("l6Pill");
+let l6Idx = 0, l6Playing = true;
+
+// Lesson 7
+const L7 = window.L7_DATA;
+const cL7Dual = setupCanvas("cL7Dual");
+const cL7Charts = setupCanvas("cL7Charts");
+const btnL7Play = document.getElementById("btnL7Play");
+const l7Slider = document.getElementById("l7Slider");
+const l7Pill = document.getElementById("l7Pill");
+let l7Idx = 0, l7Playing = true;
 
 function applyLang() {
   const t = I18N[lang];
@@ -603,31 +771,45 @@ function applyLang() {
   document.getElementById("tSub").textContent = t.sub;
   document.getElementById("tGh").textContent = t.gh;
 
-  // Lesson 1
+  // L1
   document.getElementById("tL1Title").textContent = t.l1Title;
   document.getElementById("tL1Desc").innerHTML = t.l1Desc;
   btnPlay.textContent = playing ? t.pause : t.play;
   document.getElementById("btnReset").textContent = t.reset;
   document.getElementById("btnKick").textContent = t.kick;
   document.getElementById("tNoiseLbl").textContent = t.noiseLbl;
-
-  // Lesson 2
+  // L2
   document.getElementById("tL2Title").textContent = t.l2Title;
   document.getElementById("tL2Desc").innerHTML = t.l2Desc;
   btnL2Anim.textContent = l2Animating ? t.l2AnimStop : t.l2AnimStart;
   document.getElementById("tL2EpochLbl").textContent = t.epochLbl;
-
-  // Lesson 3
+  // L3
   document.getElementById("tL3Title").textContent = t.l3Title;
   document.getElementById("tL3Desc").innerHTML = t.l3Desc;
   btnL3Anim.textContent = l3Animating ? t.l2AnimStop : t.l3AnimStart;
   document.getElementById("tL3EpochLbl").textContent = t.epochLbl;
-
-  // Lesson 4
+  // L4
   document.getElementById("tL4Title").textContent = t.l4Title;
   document.getElementById("tL4Desc").innerHTML = t.l4Desc;
   btnL4Play.textContent = l4Playing ? t.pause : t.play;
   btnL4Noise.textContent = t.l4NoiseBtn;
+  // L5
+  document.getElementById("tL5Title").textContent = t.l5Title;
+  document.getElementById("tL5Desc").innerHTML = t.l5Desc;
+  btnL5Anim.textContent = l5Animating ? t.l2AnimStop : t.l5AnimStart;
+  document.getElementById("tL5StepLbl").textContent = t.l5StepLbl;
+  // L6
+  document.getElementById("tL6Title").textContent = t.l6Title;
+  document.getElementById("tL6Desc").innerHTML = t.l6Desc;
+  btnL6Play.textContent = l6Playing ? t.pause : t.play;
+  document.getElementById("btnL6Reset").textContent = t.restart;
+  document.getElementById("tL6TimeLbl").textContent = t.l6TimeLbl;
+  // L7
+  document.getElementById("tL7Title").textContent = t.l7Title;
+  document.getElementById("tL7Desc").innerHTML = t.l7Desc;
+  btnL7Play.textContent = l7Playing ? t.pause : t.play;
+  document.getElementById("btnL7Reset").textContent = t.restart;
+  document.getElementById("btnL7Jump").textContent = t.l7Jump;
 
   // Nav buttons
   document.getElementById("navL1Prev").textContent = t.navStart;
@@ -638,7 +820,12 @@ function applyLang() {
   document.getElementById("navL3Next").textContent = t.navNext4;
   document.getElementById("navL4Prev").textContent = t.navPrev3;
   document.getElementById("navL4Next").textContent = t.navNext5;
-
+  document.getElementById("navL5Prev").textContent = t.navPrev4;
+  document.getElementById("navL5Next").textContent = t.navNext6;
+  document.getElementById("navL6Prev").textContent = t.navPrev5;
+  document.getElementById("navL6Next").textContent = t.navNext7;
+  document.getElementById("navL7Prev").textContent = t.navPrev6;
+  document.getElementById("navL7Next").textContent = t.navNext8;
   document.getElementById("tFooter").textContent = t.footer;
 
   document.getElementById("roadmap").innerHTML = t.steps
@@ -651,57 +838,37 @@ function applyLang() {
     .join("");
 
   document.querySelectorAll("#roadmap a[data-lesson]").forEach(el => {
-    el.onclick = (e) => {
-      e.preventDefault();
-      selectLesson(el.dataset.lesson);
-    };
+    el.onclick = (e) => { e.preventDefault(); selectLesson(el.dataset.lesson); };
   });
 }
 
 function selectLesson(id) {
   activeLesson = id;
   history.replaceState(null, "", "#" + id);
-  VALID_LESSONS.forEach(lid => {
-    document.getElementById(lid).classList.toggle("hidden", lid !== id);
-  });
+  VALID_LESSONS.forEach(lid => document.getElementById(lid).classList.toggle("hidden", lid !== id));
   applyLang();
   renderAll();
 }
 
-document.getElementById("langPl").onclick = () => {
-  lang = "pl";
-  localStorage.setItem("jepa_lang", lang);
-  applyLang();
-  renderAll();
-};
-document.getElementById("langEn").onclick = () => {
-  lang = "en";
-  localStorage.setItem("jepa_lang", lang);
-  applyLang();
-  renderAll();
-};
+document.getElementById("langPl").onclick = () => { lang = "pl"; localStorage.setItem("jepa_lang", lang); applyLang(); renderAll(); };
+document.getElementById("langEn").onclick = () => { lang = "en"; localStorage.setItem("jepa_lang", lang); applyLang(); renderAll(); };
 
-// ---------- Shared helpers ----------
+// ---------- Shared drawing helpers ----------
 function randn() {
   let u = 0, v = 0;
   while (u === 0) u = Math.random();
   while (v === 0) v = Math.random();
   return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
 }
-function fmtNum(v) {
-  const s = (v >= 0 ? "+" : "") + v.toFixed(2);
-  return s.padStart(6, "\u00A0");
-}
+function fmtNum(v) { return ((v >= 0 ? "+" : "") + v.toFixed(2)).padStart(6, "\u00A0"); }
+
 function drawMiniPendulum(ctx, cx, cy, R, th, color, ghostTh = null) {
-  ctx.strokeStyle = "#27272a";
-  ctx.lineWidth = 1.3;
+  ctx.strokeStyle = "#27272a"; ctx.lineWidth = 1.3;
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
 
   if (ghostTh !== null) {
     const gx = cx + R * Math.sin(ghostTh), gy = cy + R * Math.cos(ghostTh);
-    ctx.strokeStyle = "rgba(212, 212, 216, 0.32)";
-    ctx.lineWidth = 5;
-    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(212, 212, 216, 0.30)"; ctx.lineWidth = 5; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(gx, gy); ctx.stroke();
     ctx.fillStyle = "rgba(161, 161, 170, 0.45)";
     ctx.beginPath(); ctx.arc(gx, gy, 9, 0, Math.PI * 2); ctx.fill();
@@ -709,23 +876,68 @@ function drawMiniPendulum(ctx, cx, cy, R, th, color, ghostTh = null) {
 
   const bx = cx + R * Math.sin(th), by = cy + R * Math.cos(th);
   ctx.strokeStyle = ghostTh !== null ? color : "#d4d4d8";
-  ctx.lineWidth = 4;
-  ctx.lineCap = "round";
+  ctx.lineWidth = 4; ctx.lineCap = "round";
   ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke();
-
   ctx.fillStyle = "#71717a";
   ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
-
-  ctx.fillStyle = color;
-  ctx.strokeStyle = "#fafafa";
-  ctx.lineWidth = 1.8;
+  ctx.fillStyle = color; ctx.strokeStyle = "#fafafa"; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.arc(bx, by, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+}
+
+function drawControlledPendulum(ctx, cx, cy, R, frame, accent, uMax) {
+  // Orbit
+  ctx.strokeStyle = "#27272a"; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+  // Upright goal target at top (theta = pi)
+  ctx.strokeStyle = "rgba(250, 250, 250, 0.25)"; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - R); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = "#fafafa"; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.arc(cx, cy - R, 8, 0, Math.PI * 2); ctx.stroke();
+
+  // Imagined CEM trajectory (dotted trail)
+  const imag = frame.imag || [];
+  if (imag.length > 0) {
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.55)"; ctx.lineWidth = 2; ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    imag.forEach((thI, idx) => {
+      const ix = cx + R * Math.sin(thI), iy = cy + R * Math.cos(thI);
+      idx === 0 ? ctx.moveTo(ix, iy) : ctx.lineTo(ix, iy);
+    });
+    ctx.stroke(); ctx.setLineDash([]);
+    imag.forEach((thI, idx) => {
+      if (idx % 3 === 0) {
+        ctx.fillStyle = `rgba(250, 250, 250, ${0.75 - idx * 0.04})`;
+        ctx.beginPath(); ctx.arc(cx + R * Math.sin(thI), cy + R * Math.cos(thI), 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+  }
+
+  // Real pendulum
+  const th = frame.th;
+  const bx = cx + R * Math.sin(th), by = cy + R * Math.cos(th);
+  ctx.strokeStyle = "#d4d4d8"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke();
+  ctx.fillStyle = "#71717a";
+  ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = accent; ctx.strokeStyle = "#fafafa"; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  // Motor torque tangent arrow
+  const uNorm = frame.u / uMax;
+  if (Math.abs(uNorm) > 0.05) {
+    const len = uNorm * (R * 0.52);
+    const tx = bx + Math.cos(th) * len, ty = by - Math.sin(th) * len;
+    ctx.strokeStyle = "#fafafa"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(tx, ty); ctx.stroke();
+    ctx.fillStyle = "#fafafa";
+    ctx.beginPath(); ctx.arc(tx, ty, 3.2, 0, Math.PI * 2); ctx.fill();
+  }
 }
 
 // ---------- Lesson 1 ----------
 function stepPhysics() {
-  const alpha = -gOverL * Math.sin(theta) - damping * omega;
-  omega += alpha * dt;
+  omega += (-gOverL * Math.sin(theta) - damping * omega) * dt;
   theta += omega * dt;
 }
 function buildObs() {
@@ -734,9 +946,7 @@ function buildObs() {
   return obs;
 }
 function renderL1() {
-  const t = I18N[lang];
-  const obs = buildObs();
-  // Pendulum
+  const t = I18N[lang], obs = buildObs();
   let W = cP.logicalW, H = cP.logicalH;
   cP.clearRect(0, 0, W, H); cP.fillStyle = "#16161a"; cP.fillRect(0, 0, W, H);
   const cx = W * 0.5, cy = H * 0.52, R = 104;
@@ -749,16 +959,13 @@ function renderL1() {
   cP.fillText(t.cPendBottom, cx, cy + R + 22);
   cP.fillText(t.cPendTop, cx, cy - R - 10);
 
-  // Obs bars
   W = cO.logicalW; H = cO.logicalH;
   cO.clearRect(0, 0, W, H); cO.fillStyle = "#16161a"; cO.fillRect(0, 0, W, H);
   cO.fillStyle = "#e4e4e7"; cO.font = "600 13px Inter, system-ui, sans-serif"; cO.textAlign = "left";
   cO.fillText(t.cObsTitle, 16, 24);
   const padX = 16, barW = (W - 2 * padX) / obs.length, midY = H * 0.54, scale = 38;
   cO.strokeStyle = "#222228"; cO.lineWidth = 1;
-  [-2, -1, 1, 2].forEach(lvl => {
-    const y = midY - lvl * scale; cO.beginPath(); cO.moveTo(padX, y); cO.lineTo(W - padX, y); cO.stroke();
-  });
+  [-2, -1, 1, 2].forEach(lvl => { const y = midY - lvl * scale; cO.beginPath(); cO.moveTo(padX, y); cO.lineTo(W - padX, y); cO.stroke(); });
   cO.strokeStyle = "#3f3f46"; cO.beginPath(); cO.moveTo(padX, midY); cO.lineTo(W - padX, midY); cO.stroke();
   obs.forEach((v, i) => {
     const h = Math.max(-105, Math.min(105, v * scale));
@@ -779,72 +986,48 @@ function renderL1() {
 // ---------- Lesson 2 ----------
 function renderL2() {
   if (!L2) return;
-  const t = I18N[lang];
-  const ep = L2.snap_epochs[l2SnapIdx];
+  const t = I18N[lang], ep = L2.snap_epochs[l2SnapIdx];
   l2Slider.value = l2SnapIdx;
   l2EpochVal.textContent = String(ep).padStart(2, "\u00A0");
   l2Pill.textContent = `MSE = ${L2.mse[ep].toFixed(6)} | std(z) = ${L2.std[ep].toFixed(4)}`;
 
-  // Curves
   let W = cL2Curves.logicalW, H = cL2Curves.logicalH;
   cL2Curves.clearRect(0, 0, W, H); cL2Curves.fillStyle = "#16161a"; cL2Curves.fillRect(0, 0, W, H);
   cL2Curves.fillStyle = "#e4e4e7"; cL2Curves.font = "600 13px Inter, system-ui, sans-serif"; cL2Curves.textAlign = "left";
   cL2Curves.fillText(t.cL2CurveTitle, 16, 24);
-
   const padL = 52, padR = 18, padT = 44, padB = 38, cw = W - padL - padR, ch = H - padT - padB;
-  const minLog = -6.2, maxLog = 0.0;
   const xOf = e => padL + (e / 60) * cw;
-  const yOf = v => padT + ch * (1 - Math.max(0, Math.min(1, (Math.log10(Math.max(v, 1e-7)) - minLog) / (maxLog - minLog))));
-
+  const yOf = v => padT + ch * (1 - Math.max(0, Math.min(1, (Math.log10(Math.max(v, 1e-7)) + 6.2) / 6.2)));
   cL2Curves.strokeStyle = "#222228"; cL2Curves.lineWidth = 1;
   cL2Curves.font = "10.5px ui-monospace, monospace"; cL2Curves.fillStyle = "#a1a1aa"; cL2Curves.textAlign = "right";
-  [0, -2, -4, -6].forEach(exp => {
-    const y = yOf(Math.pow(10, exp));
-    cL2Curves.beginPath(); cL2Curves.moveTo(padL, y); cL2Curves.lineTo(W - padR, y); cL2Curves.stroke();
-    cL2Curves.fillText(`1e${exp}`, padL - 7, y + 3.5);
-  });
-  cL2Curves.textAlign = "center";
-  [0, 15, 30, 45, 60].forEach(e => cL2Curves.fillText(String(e), xOf(e), H - 14));
-
+  [0, -2, -4, -6].forEach(exp => { const y = yOf(Math.pow(10, exp)); cL2Curves.beginPath(); cL2Curves.moveTo(padL, y); cL2Curves.lineTo(W - padR, y); cL2Curves.stroke(); cL2Curves.fillText(`1e${exp}`, padL - 7, y + 3.5); });
+  cL2Curves.textAlign = "center"; [0, 15, 30, 45, 60].forEach(e => cL2Curves.fillText(String(e), xOf(e), H - 14));
   function plot(arr, color, dashed) {
-    cL2Curves.strokeStyle = color; cL2Curves.lineWidth = 2.2;
-    cL2Curves.setLineDash(dashed ? [5, 4] : []);
-    cL2Curves.beginPath();
-    arr.forEach((v, i) => { const x = xOf(L2.epochs[i]), y = yOf(v); i === 0 ? cL2Curves.moveTo(x, y) : cL2Curves.lineTo(x, y); });
+    cL2Curves.strokeStyle = color; cL2Curves.lineWidth = 2.2; cL2Curves.setLineDash(dashed ? [5, 4] : []);
+    cL2Curves.beginPath(); arr.forEach((v, i) => { const x = xOf(L2.epochs[i]), y = yOf(v); i === 0 ? cL2Curves.moveTo(x, y) : cL2Curves.lineTo(x, y); });
     cL2Curves.stroke(); cL2Curves.setLineDash([]);
   }
-  plot(L2.mse, "#f59e0b", false);
-  plot(L2.std, "#e4e4e7", true);
-
+  plot(L2.mse, "#f59e0b", false); plot(L2.std, "#e4e4e7", true);
   const sx = xOf(ep);
   cL2Curves.strokeStyle = "rgba(245, 158, 11, 0.55)"; cL2Curves.lineWidth = 1.4;
   cL2Curves.beginPath(); cL2Curves.moveTo(sx, padT); cL2Curves.lineTo(sx, H - padB); cL2Curves.stroke();
-  [[L2.mse[ep], "#f59e0b"], [L2.std[ep], "#fafafa"]].forEach(([v, col]) => {
-    cL2Curves.fillStyle = col; cL2Curves.beginPath(); cL2Curves.arc(sx, yOf(v), 4.5, 0, Math.PI * 2); cL2Curves.fill();
-  });
+  [[L2.mse[ep], "#f59e0b"], [L2.std[ep], "#fafafa"]].forEach(([v, col]) => { cL2Curves.fillStyle = col; cL2Curves.beginPath(); cL2Curves.arc(sx, yOf(v), 4.5, 0, Math.PI * 2); cL2Curves.fill(); });
   cL2Curves.font = "11px ui-monospace, monospace"; cL2Curves.textAlign = "left";
   cL2Curves.fillStyle = "#f59e0b"; cL2Curves.fillText("— " + t.cL2MseLbl, padL + 8, H - padB - 24);
   cL2Curves.fillStyle = "#e4e4e7"; cL2Curves.fillText("-- " + t.cL2StdLbl, padL + 8, H - padB - 9);
 
-  // Live
   W = cL2Live.logicalW; H = cL2Live.logicalH;
   cL2Live.clearRect(0, 0, W, H); cL2Live.fillStyle = "#16161a"; cL2Live.fillRect(0, 0, W, H);
   cL2Live.fillStyle = "#e4e4e7"; cL2Live.font = "600 13px Inter, system-ui, sans-serif"; cL2Live.textAlign = "left";
   cL2Live.fillText(t.cL2LiveTitle, 16, 24);
-
   const cx = W * 0.25, cy = H * 0.49, R = 68;
   drawMiniPendulum(cL2Live, cx, cy, R, L2.thetas[l2SwingIdx], "#f59e0b");
   cL2Live.fillStyle = "#a1a1aa"; cL2Live.font = "11px ui-monospace, monospace"; cL2Live.textAlign = "center";
   cL2Live.fillText(t.cPendShort, cx, cy + R + 24);
-
-  const zVec = L2.snaps[String(ep)][l2SwingIdx];
-  const bx0 = W * 0.52, bwTotal = W * 0.42, midY = H * 0.49, scale = 210, barW = bwTotal / 4;
+  const zVec = L2.snaps[String(ep)][l2SwingIdx], bx0 = W * 0.52, bwTotal = W * 0.42, midY = H * 0.49, scale = 210, barW = bwTotal / 4;
   cL2Live.strokeStyle = "#222228"; cL2Live.lineWidth = 1;
-  [-0.3, -0.15, 0.15, 0.3].forEach(lvl => {
-    const y = midY - lvl * scale; cL2Live.beginPath(); cL2Live.moveTo(bx0, y); cL2Live.lineTo(bx0 + bwTotal, y); cL2Live.stroke();
-  });
+  [-0.3, -0.15, 0.15, 0.3].forEach(lvl => { const y = midY - lvl * scale; cL2Live.beginPath(); cL2Live.moveTo(bx0, y); cL2Live.lineTo(bx0 + bwTotal, y); cL2Live.stroke(); });
   cL2Live.strokeStyle = "#3f3f46"; cL2Live.beginPath(); cL2Live.moveTo(bx0, midY); cL2Live.lineTo(bx0 + bwTotal, midY); cL2Live.stroke();
-
   const collapsed = ep >= 12;
   zVec.forEach((v, i) => {
     const h = Math.max(-80, Math.min(80, v * scale));
@@ -853,7 +1036,6 @@ function renderL2() {
     cL2Live.fillStyle = "#a1a1aa"; cL2Live.font = "11px ui-monospace, monospace"; cL2Live.textAlign = "center";
     cL2Live.fillText(`z${i}`, bx0 + i * barW + barW * 0.5, cy + R + 24);
   });
-
   cL2Live.fillStyle = collapsed ? "rgba(245, 158, 11, 0.12)" : "#111114";
   cL2Live.strokeStyle = collapsed ? "#f59e0b" : "#27272a"; cL2Live.lineWidth = 1;
   cL2Live.fillRect(16, H - 38, W - 32, 26); cL2Live.strokeRect(16, H - 38, W - 32, 26);
@@ -865,94 +1047,57 @@ function renderL2() {
 // ---------- Lesson 3 ----------
 function renderL3() {
   if (!L3) return;
-  const t = I18N[lang];
-  const ep = L3.snap_epochs[l3SnapIdx];
+  const t = I18N[lang], ep = L3.snap_epochs[l3SnapIdx];
   l3Slider.value = l3SnapIdx;
   l3EpochVal.textContent = String(ep).padStart(2, "\u00A0");
   l3Pill.textContent = `MSE = ${L3.vic_mse[ep].toFixed(5)} | std = ${L3.vic_std[ep].toFixed(3)} | cov = ${L3.vic_cov[ep].toFixed(4)}`;
 
-  // Left: std(z) Naive vs VICReg (linear 0..1.35)
   let W = cL3Curves.logicalW, H = cL3Curves.logicalH;
   cL3Curves.clearRect(0, 0, W, H); cL3Curves.fillStyle = "#16161a"; cL3Curves.fillRect(0, 0, W, H);
   cL3Curves.fillStyle = "#e4e4e7"; cL3Curves.font = "600 13px Inter, system-ui, sans-serif"; cL3Curves.textAlign = "left";
   cL3Curves.fillText(t.cL3CurveTitle, 16, 24);
-
   const padL = 46, padR = 18, padT = 44, padB = 38, cw = W - padL - padR, ch = H - padT - padB;
-  const xOf = e => padL + (e / 60) * cw;
-  const yOf = v => padT + ch * (1 - Math.max(0, Math.min(1.3, v)) / 1.3);
-
+  const xOf = e => padL + (e / 60) * cw, yOf = v => padT + ch * (1 - Math.max(0, Math.min(1.3, v)) / 1.3);
   cL3Curves.strokeStyle = "#222228"; cL3Curves.lineWidth = 1;
   cL3Curves.font = "10.5px ui-monospace, monospace"; cL3Curves.fillStyle = "#a1a1aa"; cL3Curves.textAlign = "right";
-  [0.0, 0.5, 1.0, 1.25].forEach(val => {
-    const y = yOf(val);
-    cL3Curves.beginPath(); cL3Curves.moveTo(padL, y); cL3Curves.lineTo(W - padR, y); cL3Curves.stroke();
-    cL3Curves.fillText(val.toFixed(1), padL - 7, y + 3.5);
-  });
-  cL3Curves.textAlign = "center";
-  [0, 15, 30, 45, 60].forEach(e => cL3Curves.fillText(String(e), xOf(e), H - 14));
-
-  // Target gamma = 1.0 reference line
-  const y1 = yOf(1.0);
-  cL3Curves.strokeStyle = "#6b6b78"; cL3Curves.setLineDash([3, 3]);
-  cL3Curves.beginPath(); cL3Curves.moveTo(padL, y1); cL3Curves.lineTo(W - padR, y1); cL3Curves.stroke();
-  cL3Curves.setLineDash([]);
-
+  [0.0, 0.5, 1.0, 1.25].forEach(val => { const y = yOf(val); cL3Curves.beginPath(); cL3Curves.moveTo(padL, y); cL3Curves.lineTo(W - padR, y); cL3Curves.stroke(); cL3Curves.fillText(val.toFixed(1), padL - 7, y + 3.5); });
+  cL3Curves.textAlign = "center"; [0, 15, 30, 45, 60].forEach(e => cL3Curves.fillText(String(e), xOf(e), H - 14));
+  const y1 = yOf(1.0); cL3Curves.strokeStyle = "#6b6b78"; cL3Curves.setLineDash([3, 3]);
+  cL3Curves.beginPath(); cL3Curves.moveTo(padL, y1); cL3Curves.lineTo(W - padR, y1); cL3Curves.stroke(); cL3Curves.setLineDash([]);
   function plotLin(arr, color, dashed) {
-    cL3Curves.strokeStyle = color; cL3Curves.lineWidth = 2.3;
-    cL3Curves.setLineDash(dashed ? [5, 4] : []);
-    cL3Curves.beginPath();
-    arr.forEach((v, i) => { const x = xOf(L3.epochs[i]), y = yOf(v); i === 0 ? cL3Curves.moveTo(x, y) : cL3Curves.lineTo(x, y); });
+    cL3Curves.strokeStyle = color; cL3Curves.lineWidth = 2.3; cL3Curves.setLineDash(dashed ? [5, 4] : []);
+    cL3Curves.beginPath(); arr.forEach((v, i) => { const x = xOf(L3.epochs[i]), y = yOf(v); i === 0 ? cL3Curves.moveTo(x, y) : cL3Curves.lineTo(x, y); });
     cL3Curves.stroke(); cL3Curves.setLineDash([]);
   }
-  plotLin(L3.naive_std, "#71717a", true);
-  plotLin(L3.vic_std, "#f59e0b", false);
-
+  plotLin(L3.naive_std, "#71717a", true); plotLin(L3.vic_std, "#f59e0b", false);
   const sx = xOf(ep);
   cL3Curves.strokeStyle = "rgba(245, 158, 11, 0.55)"; cL3Curves.lineWidth = 1.4;
   cL3Curves.beginPath(); cL3Curves.moveTo(sx, padT); cL3Curves.lineTo(sx, H - padB); cL3Curves.stroke();
-  [[L3.vic_std[ep], "#f59e0b"], [L3.naive_std[ep], "#a1a1aa"]].forEach(([v, col]) => {
-    cL3Curves.fillStyle = col; cL3Curves.beginPath(); cL3Curves.arc(sx, yOf(v), 4.5, 0, Math.PI * 2); cL3Curves.fill();
-  });
-
+  [[L3.vic_std[ep], "#f59e0b"], [L3.naive_std[ep], "#a1a1aa"]].forEach(([v, col]) => { cL3Curves.fillStyle = col; cL3Curves.beginPath(); cL3Curves.arc(sx, yOf(v), 4.5, 0, Math.PI * 2); cL3Curves.fill(); });
   cL3Curves.font = "11px ui-monospace, monospace"; cL3Curves.textAlign = "left";
   cL3Curves.fillStyle = "#f59e0b"; cL3Curves.fillText("— " + t.cL3VicLbl, padL + 10, padT + ch * 0.45);
   cL3Curves.fillStyle = "#a1a1aa"; cL3Curves.fillText("-- " + t.cL3NaiveLbl, padL + 10, padT + ch * 0.45 + 16);
 
-  // Right: swinging pendulum + 4 live VICReg bars vs Naive flat bars
   W = cL3Live.logicalW; H = cL3Live.logicalH;
   cL3Live.clearRect(0, 0, W, H); cL3Live.fillStyle = "#16161a"; cL3Live.fillRect(0, 0, W, H);
   cL3Live.fillStyle = "#e4e4e7"; cL3Live.font = "600 13px Inter, system-ui, sans-serif"; cL3Live.textAlign = "left";
   cL3Live.fillText(t.cL3LiveTitle, 16, 24);
-
   const cx = W * 0.24, cy = H * 0.49, R = 66;
   drawMiniPendulum(cL3Live, cx, cy, R, L3.thetas[l3SwingIdx], "#f59e0b");
   cL3Live.fillStyle = "#a1a1aa"; cL3Live.font = "11px ui-monospace, monospace"; cL3Live.textAlign = "center";
   cL3Live.fillText(t.cPendShort, cx, cy + R + 24);
-
-  const zv = L3.vic_snaps[String(ep)][l3SwingIdx];
-  const zn = L3.naive_snaps[String(ep)][l3SwingIdx];
+  const zv = L3.vic_snaps[String(ep)][l3SwingIdx], zn = L3.naive_snaps[String(ep)][l3SwingIdx];
   const bx0 = W * 0.50, bwTotal = W * 0.44, midY = H * 0.49, scale = 34, barW = bwTotal / 4;
   cL3Live.strokeStyle = "#222228"; cL3Live.lineWidth = 1;
-  [-2, -1, 1, 2].forEach(lvl => {
-    const y = midY - lvl * scale; cL3Live.beginPath(); cL3Live.moveTo(bx0, y); cL3Live.lineTo(bx0 + bwTotal, y); cL3Live.stroke();
-  });
+  [-2, -1, 1, 2].forEach(lvl => { const y = midY - lvl * scale; cL3Live.beginPath(); cL3Live.moveTo(bx0, y); cL3Live.lineTo(bx0 + bwTotal, y); cL3Live.stroke(); });
   cL3Live.strokeStyle = "#3f3f46"; cL3Live.beginPath(); cL3Live.moveTo(bx0, midY); cL3Live.lineTo(bx0 + bwTotal, midY); cL3Live.stroke();
-
   zv.forEach((v, i) => {
-    const hv = Math.max(-80, Math.min(80, v * scale));
-    const hn = Math.max(-80, Math.min(80, zn[i] * scale));
-    const xBase = bx0 + i * barW;
-    // VICReg bar (amber)
-    cL3Live.fillStyle = "#f59e0b";
-    cL3Live.fillRect(xBase + 6, hv >= 0 ? midY - hv : midY, barW * 0.48, Math.max(2, Math.abs(hv)));
-    // Naive bar (gray)
-    cL3Live.fillStyle = "#6b6b78";
-    cL3Live.fillRect(xBase + 6 + barW * 0.52, hn >= 0 ? midY - hn : midY, barW * 0.28, Math.max(2, Math.abs(hn)));
-
+    const hv = Math.max(-80, Math.min(80, v * scale)), hn = Math.max(-80, Math.min(80, zn[i] * scale)), xBase = bx0 + i * barW;
+    cL3Live.fillStyle = "#f59e0b"; cL3Live.fillRect(xBase + 6, hv >= 0 ? midY - hv : midY, barW * 0.48, Math.max(2, Math.abs(hv)));
+    cL3Live.fillStyle = "#6b6b78"; cL3Live.fillRect(xBase + 6 + barW * 0.52, hn >= 0 ? midY - hn : midY, barW * 0.28, Math.max(2, Math.abs(hn)));
     cL3Live.fillStyle = "#a1a1aa"; cL3Live.font = "11px ui-monospace, monospace"; cL3Live.textAlign = "center";
     cL3Live.fillText(`z${i}`, xBase + barW * 0.5, cy + R + 24);
   });
-
   const healthy = ep >= 5;
   cL3Live.fillStyle = healthy ? "rgba(245, 158, 11, 0.10)" : "#111114";
   cL3Live.strokeStyle = healthy ? "#f59e0b" : "#27272a"; cL3Live.lineWidth = 1;
@@ -965,62 +1110,38 @@ function renderL3() {
 // ---------- Lesson 4 ----------
 function renderL4() {
   if (!L4) return;
-  const t = I18N[lang];
-  const m = L4.metrics;
+  const t = I18N[lang], m = L4.metrics;
   l4Pill.textContent = `R²: ${m.vicreg_r2.toFixed(3)} vs ${m.naive_r2.toFixed(3)} | noise: ${m.vicreg_noise.toFixed(3)} vs ${m.naive_noise.toFixed(2)}`;
 
-  // Left: Linear probe (two pendulums: Naive vs VICReg overlaid on true gray ghost)
   let W = cL4Probe.logicalW, H = cL4Probe.logicalH;
   cL4Probe.clearRect(0, 0, W, H); cL4Probe.fillStyle = "#16161a"; cL4Probe.fillRect(0, 0, W, H);
   cL4Probe.fillStyle = "#e4e4e7"; cL4Probe.font = "600 13px Inter, system-ui, sans-serif"; cL4Probe.textAlign = "left";
   cL4Probe.fillText(t.cL4ProbeTitle, 16, 24);
-
-  const thTrue = L4.thetas_true[l4SwingIdx];
-  const thNaive = L4.thetas_naive[l4SwingIdx];
-  const thVic = L4.thetas_vicreg[l4SwingIdx];
-
   const cy = H * 0.52, R = 74;
-  drawMiniPendulum(cL4Probe, W * 0.26, cy, R, thNaive, "#71717a", thTrue);
-  drawMiniPendulum(cL4Probe, W * 0.74, cy, R, thVic, "#f59e0b", thTrue);
-
-  // Divider
+  drawMiniPendulum(cL4Probe, W * 0.26, cy, R, L4.thetas_naive[l4SwingIdx], "#71717a", L4.thetas_true[l4SwingIdx]);
+  drawMiniPendulum(cL4Probe, W * 0.74, cy, R, L4.thetas_vicreg[l4SwingIdx], "#f59e0b", L4.thetas_true[l4SwingIdx]);
   cL4Probe.strokeStyle = "#27272a"; cL4Probe.beginPath(); cL4Probe.moveTo(W * 0.5, 44); cL4Probe.lineTo(W * 0.5, H - 16); cL4Probe.stroke();
-
   cL4Probe.font = "600 12px ui-monospace, monospace"; cL4Probe.textAlign = "center";
-  cL4Probe.fillStyle = "#a1a1aa";
-  cL4Probe.fillText(`${t.cL4NaiveSub}  (R²=${m.naive_r2.toFixed(2)})`, W * 0.26, H - 20);
-  cL4Probe.fillStyle = "#f59e0b";
-  cL4Probe.fillText(`${t.cL4VicSub}  (R²=${m.vicreg_r2.toFixed(3)})`, W * 0.74, H - 20);
+  cL4Probe.fillStyle = "#a1a1aa"; cL4Probe.fillText(`${t.cL4NaiveSub}  (R²=${m.naive_r2.toFixed(2)})`, W * 0.26, H - 20);
+  cL4Probe.fillStyle = "#f59e0b"; cL4Probe.fillText(`${t.cL4VicSub}  (R²=${m.vicreg_r2.toFixed(3)})`, W * 0.74, H - 20);
 
-  // Right: Noise resampling test with fixed pendulum
   W = cL4Noise.logicalW; H = cL4Noise.logicalH;
   cL4Noise.clearRect(0, 0, W, H); cL4Noise.fillStyle = "#16161a"; cL4Noise.fillRect(0, 0, W, H);
   cL4Noise.fillStyle = "#e4e4e7"; cL4Noise.font = "600 13px Inter, system-ui, sans-serif"; cL4Noise.textAlign = "left";
   cL4Noise.fillText(t.cL4NoiseTitle, 16, 24);
-
-  // Top half: 19D input bars (3 fixed amber, 16 jumping gray)
-  const obs = L4.obs_variants[l4NoiseIdx];
-  const padX = 16, barW = (W - 2 * padX) / obs.length, topMid = 104, topScale = 19;
-  cL4Noise.fillStyle = "#a1a1aa"; cL4Noise.font = "10.5px ui-monospace, monospace";
-  cL4Noise.fillText(t.cL4TopSub, padX, 46);
+  const obs = L4.obs_variants[l4NoiseIdx], padX = 16, barW = (W - 2 * padX) / obs.length, topMid = 104, topScale = 19;
+  cL4Noise.fillStyle = "#a1a1aa"; cL4Noise.font = "10.5px ui-monospace, monospace"; cL4Noise.fillText(t.cL4TopSub, padX, 46);
   cL4Noise.strokeStyle = "#3f3f46"; cL4Noise.beginPath(); cL4Noise.moveTo(padX, topMid); cL4Noise.lineTo(W - padX, topMid); cL4Noise.stroke();
   obs.forEach((v, i) => {
     const h = Math.max(-44, Math.min(44, v * topScale));
     cL4Noise.fillStyle = i < 3 ? "#f59e0b" : "#6b6b78";
     cL4Noise.fillRect(padX + i * barW + 2, h >= 0 ? topMid - h : topMid, barW - 4, Math.max(2, Math.abs(h)));
   });
-
-  // Separator
   cL4Noise.strokeStyle = "#27272a"; cL4Noise.beginPath(); cL4Noise.moveTo(padX, 162); cL4Noise.lineTo(W - padX, 162); cL4Noise.stroke();
-
-  // Bottom half: VICReg z (left) vs Naive z (right) normalized to std=1
-  const zv = L4.z_vic_norm[l4NoiseIdx], zn = L4.z_naive_norm[l4NoiseIdx];
-  const botMid = 236, botScale = 24;
-
+  const zv = L4.z_vic_norm[l4NoiseIdx], zn = L4.z_naive_norm[l4NoiseIdx], botMid = 236, botScale = 24;
   function drawZGroup(arr, xStart, width, color, label) {
     const bw = width / 4;
-    cL4Noise.strokeStyle = "#3f3f46";
-    cL4Noise.beginPath(); cL4Noise.moveTo(xStart, botMid); cL4Noise.lineTo(xStart + width, botMid); cL4Noise.stroke();
+    cL4Noise.strokeStyle = "#3f3f46"; cL4Noise.beginPath(); cL4Noise.moveTo(xStart, botMid); cL4Noise.lineTo(xStart + width, botMid); cL4Noise.stroke();
     arr.forEach((v, i) => {
       const h = Math.max(-48, Math.min(48, v * botScale));
       cL4Noise.fillStyle = color;
@@ -1035,11 +1156,215 @@ function renderL4() {
   drawZGroup(zn, W * 0.53, W * 0.43, "#71717a", t.cL4BotNaive);
 }
 
+// ---------- Lesson 5 ----------
+function renderL5() {
+  if (!L5) return;
+  const t = I18N[lang];
+  l5Slider.value = l5Step;
+  l5StepVal.textContent = String(l5Step).padStart(2, "\u00A0");
+  const idxErr = Math.max(0, l5Step - 1);
+  const e1 = l5Step === 0 ? 0.0 : L5.c1[idxErr];
+  const e5 = l5Step === 0 ? 0.0 : L5.c5[idxErr];
+  l5Pill.textContent = `t=${(l5Step * 0.05).toFixed(2)}s | K1:${e1.toFixed(4)} | K5:${e5.toFixed(4)}`;
+
+  // Left: log rollout error curve K=1 vs K=5
+  let W = cL5Curves.logicalW, H = cL5Curves.logicalH;
+  cL5Curves.clearRect(0, 0, W, H); cL5Curves.fillStyle = "#16161a"; cL5Curves.fillRect(0, 0, W, H);
+  cL5Curves.fillStyle = "#e4e4e7"; cL5Curves.font = "600 13px Inter, system-ui, sans-serif"; cL5Curves.textAlign = "left";
+  cL5Curves.fillText(t.cL5CurveTitle, 16, 24);
+
+  const padL = 50, padR = 18, padT = 44, padB = 38, cw = W - padL - padR, ch = H - padT - padB;
+  const xOf = k => padL + ((k - 1) / 24) * cw;
+  const yOf = v => padT + ch * (1 - Math.max(0, Math.min(1, (Math.log10(Math.max(v, 1e-4)) + 4.0) / 4.2)));
+  cL5Curves.strokeStyle = "#222228"; cL5Curves.lineWidth = 1;
+  cL5Curves.font = "10.5px ui-monospace, monospace"; cL5Curves.fillStyle = "#a1a1aa"; cL5Curves.textAlign = "right";
+  [0, -1, -2, -3, -4].forEach(exp => {
+    const y = yOf(Math.pow(10, exp));
+    cL5Curves.beginPath(); cL5Curves.moveTo(padL, y); cL5Curves.lineTo(W - padR, y); cL5Curves.stroke();
+    cL5Curves.fillText(`1e${exp}`, padL - 7, y + 3.5);
+  });
+  cL5Curves.textAlign = "center"; [1, 5, 10, 15, 20, 25].forEach(k => cL5Curves.fillText(String(k), xOf(k), H - 14));
+
+  function plotLog(arr, col, dashed) {
+    cL5Curves.strokeStyle = col; cL5Curves.lineWidth = 2.3; cL5Curves.setLineDash(dashed ? [5, 4] : []);
+    cL5Curves.beginPath();
+    arr.forEach((v, i) => { const x = xOf(i + 1), y = yOf(v); i === 0 ? cL5Curves.moveTo(x, y) : cL5Curves.lineTo(x, y); });
+    cL5Curves.stroke(); cL5Curves.setLineDash([]);
+  }
+  plotLog(L5.c1, "#71717a", true);
+  plotLog(L5.c5, "#f59e0b", false);
+
+  if (l5Step >= 1) {
+    const sx = xOf(l5Step);
+    cL5Curves.strokeStyle = "rgba(245, 158, 11, 0.55)"; cL5Curves.lineWidth = 1.4;
+    cL5Curves.beginPath(); cL5Curves.moveTo(sx, padT); cL5Curves.lineTo(sx, H - padB); cL5Curves.stroke();
+    [[L5.c1[l5Step - 1], "#a1a1aa"], [L5.c5[l5Step - 1], "#f59e0b"]].forEach(([v, col]) => {
+      cL5Curves.fillStyle = col; cL5Curves.beginPath(); cL5Curves.arc(sx, yOf(v), 4.5, 0, Math.PI * 2); cL5Curves.fill();
+    });
+  }
+  cL5Curves.font = "11px ui-monospace, monospace"; cL5Curves.textAlign = "left";
+  cL5Curves.fillStyle = "#a1a1aa"; cL5Curves.fillText("-- " + t.cL5K1, padL + 8, padT + 14);
+  cL5Curves.fillStyle = "#f59e0b"; cL5Curves.fillText("— " + t.cL5K5, padL + 8, padT + 30);
+
+  // Right: single circle showing True (gray thick) vs K=1 (dashed) vs K=5 (amber)
+  W = cL5Live.logicalW; H = cL5Live.logicalH;
+  cL5Live.clearRect(0, 0, W, H); cL5Live.fillStyle = "#16161a"; cL5Live.fillRect(0, 0, W, H);
+  cL5Live.fillStyle = "#e4e4e7"; cL5Live.font = "600 13px Inter, system-ui, sans-serif"; cL5Live.textAlign = "left";
+  cL5Live.fillText(t.cL5LiveTitle, 16, 24);
+
+  const cx = W * 0.5, cy = H * 0.50, R = 94;
+  cL5Live.strokeStyle = "#27272a"; cL5Live.lineWidth = 1.4;
+  cL5Live.beginPath(); cL5Live.arc(cx, cy, R, 0, Math.PI * 2); cL5Live.stroke();
+
+  // True pendulum (gray translucent)
+  const thT = L5.th_true[l5Step], th1 = L5.th_k1[l5Step], th5 = L5.th_k5[l5Step];
+  const tx = cx + R * Math.sin(thT), ty = cy + R * Math.cos(thT);
+  cL5Live.strokeStyle = "rgba(212, 212, 216, 0.35)"; cL5Live.lineWidth = 6; cL5Live.lineCap = "round";
+  cL5Live.beginPath(); cL5Live.moveTo(cx, cy); cL5Live.lineTo(tx, ty); cL5Live.stroke();
+  cL5Live.fillStyle = "rgba(212, 212, 216, 0.45)";
+  cL5Live.beginPath(); cL5Live.arc(tx, ty, 11, 0, Math.PI * 2); cL5Live.fill();
+
+  // K=1 prediction (dashed gray)
+  const x1 = cx + R * Math.sin(th1), y1 = cy + R * Math.cos(th1);
+  cL5Live.strokeStyle = "#71717a"; cL5Live.lineWidth = 2.6; cL5Live.setLineDash([5, 4]);
+  cL5Live.beginPath(); cL5Live.moveTo(cx, cy); cL5Live.lineTo(x1, y1); cL5Live.stroke(); cL5Live.setLineDash([]);
+  cL5Live.fillStyle = "#71717a"; cL5Live.strokeStyle = "#d4d4d8"; cL5Live.lineWidth = 1.4;
+  cL5Live.beginPath(); cL5Live.arc(x1, y1, 7.5, 0, Math.PI * 2); cL5Live.fill(); cL5Live.stroke();
+
+  // K=5 prediction (sharp amber)
+  const x5 = cx + R * Math.sin(th5), y5 = cy + R * Math.cos(th5);
+  cL5Live.strokeStyle = "#f59e0b"; cL5Live.lineWidth = 3.5;
+  cL5Live.beginPath(); cL5Live.moveTo(cx, cy); cL5Live.lineTo(x5, y5); cL5Live.stroke();
+  cL5Live.fillStyle = "#f59e0b"; cL5Live.strokeStyle = "#fafafa"; cL5Live.lineWidth = 1.8;
+  cL5Live.beginPath(); cL5Live.arc(x5, y5, 9, 0, Math.PI * 2); cL5Live.fill(); cL5Live.stroke();
+
+  cL5Live.fillStyle = "#71717a";
+  cL5Live.beginPath(); cL5Live.arc(cx, cy, 4.5, 0, Math.PI * 2); cL5Live.fill();
+
+  cL5Live.fillStyle = "#a1a1aa"; cL5Live.font = "11px ui-monospace, monospace"; cL5Live.textAlign = "center";
+  cL5Live.fillText(t.cL5Legend, W * 0.5, H - 14);
+}
+
+// ---------- Lesson 6 ----------
+function renderL6() {
+  if (!L6) return;
+  const t = I18N[lang], f = L6.frames[l6Idx];
+  l6Slider.value = l6Idx;
+  l6Pill.textContent = `t=${(l6Idx * L6.dt).toFixed(2)}s | err=${f.err.toFixed(1).padStart(5,"\u00A0")}° | u=${fmtNum(f.u)}`;
+
+  let W = cL6Pend.logicalW, H = cL6Pend.logicalH;
+  cL6Pend.clearRect(0, 0, W, H); cL6Pend.fillStyle = "#16161a"; cL6Pend.fillRect(0, 0, W, H);
+  cL6Pend.fillStyle = "#e4e4e7"; cL6Pend.font = "600 13px Inter, system-ui, sans-serif"; cL6Pend.textAlign = "left";
+  cL6Pend.fillText(t.cL6PendTitle, 16, 24);
+  drawControlledPendulum(cL6Pend, W * 0.5, H * 0.52, 96, f, "#f59e0b", L6.u_max);
+  cL6Pend.fillStyle = "#a1a1aa"; cL6Pend.font = "10.8px ui-monospace, monospace"; cL6Pend.textAlign = "center";
+  cL6Pend.fillText(t.cL6Legend, W * 0.5, H - 14);
+
+  // Right: 2 stacked charts (error + torque u)
+  W = cL6Charts.logicalW; H = cL6Charts.logicalH;
+  cL6Charts.clearRect(0, 0, W, H); cL6Charts.fillStyle = "#16161a"; cL6Charts.fillRect(0, 0, W, H);
+  const padL = 44, padR = 16, N = L6.frames.length, cw = W - padL - padR;
+
+  function drawMiniChart(yTop, yBot, title, vals, yMin, yMax, color, zeroLine) {
+    const ch = yBot - yTop;
+    cL6Charts.fillStyle = "#e4e4e7"; cL6Charts.font = "600 11.5px Inter, system-ui, sans-serif"; cL6Charts.textAlign = "left";
+    cL6Charts.fillText(title, padL, yTop - 6);
+    cL6Charts.strokeStyle = "#222228"; cL6Charts.lineWidth = 1;
+    cL6Charts.strokeRect(padL, yTop, cw, ch);
+    if (zeroLine) {
+      const y0 = yBot - ((0 - yMin) / (yMax - yMin)) * ch;
+      cL6Charts.strokeStyle = "#3f3f46"; cL6Charts.beginPath(); cL6Charts.moveTo(padL, y0); cL6Charts.lineTo(W - padR, y0); cL6Charts.stroke();
+    }
+    cL6Charts.fillStyle = "#a1a1aa"; cL6Charts.font = "10px ui-monospace, monospace"; cL6Charts.textAlign = "right";
+    cL6Charts.fillText(String(yMax), padL - 5, yTop + 8);
+    cL6Charts.fillText(String(yMin), padL - 5, yBot);
+    cL6Charts.strokeStyle = color; cL6Charts.lineWidth = 2;
+    cL6Charts.beginPath();
+    for (let i = 0; i <= l6Idx; i++) {
+      const x = padL + (i / (N - 1)) * cw;
+      const y = yBot - ((vals[i] - yMin) / (yMax - yMin)) * ch;
+      i === 0 ? cL6Charts.moveTo(x, y) : cL6Charts.lineTo(x, y);
+    }
+    cL6Charts.stroke();
+  }
+  drawMiniChart(28, 140, t.cL6TopChart, L6.frames.map(d => d.err), 0, 180, "#f59e0b", false);
+  drawMiniChart(184, 296, t.cL6BotChart, L6.frames.map(d => d.u), -6.5, 6.5, "#d4d4d8", true);
+}
+
+// ---------- Lesson 7 ----------
+function renderL7() {
+  if (!L7) return;
+  const t = I18N[lang], ff = L7.frozen[l7Idx], fa = L7.adaptive[l7Idx], shifted = l7Idx >= L7.shift_step;
+  l7Slider.value = l7Idx;
+  l7Pill.textContent = `t=${(l7Idx * L7.dt).toFixed(2)}s | F:${ff.err.toFixed(1).padStart(5,"\u00A0")}° | A:${fa.err.toFixed(1).padStart(5,"\u00A0")}°`;
+
+  // Left: dual pendulum
+  let W = cL7Dual.logicalW, H = cL7Dual.logicalH;
+  cL7Dual.clearRect(0, 0, W, H); cL7Dual.fillStyle = "#16161a"; cL7Dual.fillRect(0, 0, W, H);
+  cL7Dual.fillStyle = "#e4e4e7"; cL7Dual.font = "600 13px Inter, system-ui, sans-serif"; cL7Dual.textAlign = "left";
+  cL7Dual.fillText(t.cL7DualTitle, 16, 24);
+
+  const cy = H * 0.50, R = 70;
+  drawControlledPendulum(cL7Dual, W * 0.25, cy, R, ff, "#71717a", L7.u_max);
+  drawControlledPendulum(cL7Dual, W * 0.75, cy, R, fa, "#f59e0b", L7.u_max);
+
+  cL7Dual.strokeStyle = "#27272a"; cL7Dual.beginPath(); cL7Dual.moveTo(W * 0.5, 42); cL7Dual.lineTo(W * 0.5, H - 44); cL7Dual.stroke();
+  cL7Dual.font = "600 11.5px ui-monospace, monospace"; cL7Dual.textAlign = "center";
+  cL7Dual.fillStyle = "#a1a1aa"; cL7Dual.fillText(`${t.cL7FrozenLbl} (${ff.err.toFixed(1)}°)`, W * 0.25, H - 48);
+  cL7Dual.fillStyle = "#f59e0b"; cL7Dual.fillText(`${t.cL7AdaptLbl} (${fa.err.toFixed(1)}°)`, W * 0.75, H - 48);
+
+  // Shift status strip
+  cL7Dual.fillStyle = shifted ? "rgba(245, 158, 11, 0.12)" : "#111114";
+  cL7Dual.strokeStyle = shifted ? "#f59e0b" : "#27272a"; cL7Dual.lineWidth = 1;
+  cL7Dual.fillRect(16, H - 36, W - 32, 24); cL7Dual.strokeRect(16, H - 36, W - 32, 24);
+  cL7Dual.fillStyle = shifted ? "#f59e0b" : "#71717a";
+  cL7Dual.font = "600 11px ui-monospace, monospace";
+  cL7Dual.fillText(
+    shifted ? `${t.cL7ShiftBadge}  |  u_dist = ${fmtNum(fa.ud)} N·m` : "Nominal (t < 5.5s)",
+    W * 0.5,
+    H - 20
+  );
+
+  // Right: 2 stacked charts (error Frozen vs Adaptive, and u_dist vs true load)
+  W = cL7Charts.logicalW; H = cL7Charts.logicalH;
+  cL7Charts.clearRect(0, 0, W, H); cL7Charts.fillStyle = "#16161a"; cL7Charts.fillRect(0, 0, W, H);
+  const padL = 44, padR = 16, N = L7.frozen.length, cw = W - padL - padR;
+  const sx = padL + (L7.shift_step / (N - 1)) * cw;
+
+  function drawDualChart(yTop, yBot, title, arr1, col1, dash1, arr2, col2, yMin, yMax) {
+    const ch = yBot - yTop;
+    cL7Charts.fillStyle = "#e4e4e7"; cL7Charts.font = "600 11.2px Inter, system-ui, sans-serif"; cL7Charts.textAlign = "left";
+    cL7Charts.fillText(title, padL, yTop - 6);
+    cL7Charts.strokeStyle = "#222228"; cL7Charts.lineWidth = 1; cL7Charts.strokeRect(padL, yTop, cw, ch);
+    cL7Charts.strokeStyle = "rgba(250, 250, 250, 0.35)"; cL7Charts.setLineDash([3, 3]);
+    cL7Charts.beginPath(); cL7Charts.moveTo(sx, yTop); cL7Charts.lineTo(sx, yBot); cL7Charts.stroke(); cL7Charts.setLineDash([]);
+    cL7Charts.fillStyle = "#a1a1aa"; cL7Charts.font = "10px ui-monospace, monospace"; cL7Charts.textAlign = "right";
+    cL7Charts.fillText(String(yMax), padL - 5, yTop + 8); cL7Charts.fillText(String(yMin), padL - 5, yBot);
+
+    [[arr1, col1, dash1], [arr2, col2, false]].forEach(([arr, col, dashed]) => {
+      cL7Charts.strokeStyle = col; cL7Charts.lineWidth = 2; cL7Charts.setLineDash(dashed ? [4, 4] : []);
+      cL7Charts.beginPath();
+      for (let i = 0; i <= l7Idx; i++) {
+        const x = padL + (i / (N - 1)) * cw;
+        const y = yBot - ((Math.max(yMin, Math.min(yMax, arr[i])) - yMin) / (yMax - yMin)) * ch;
+        i === 0 ? cL7Charts.moveTo(x, y) : cL7Charts.lineTo(x, y);
+      }
+      cL7Charts.stroke(); cL7Charts.setLineDash([]);
+    });
+  }
+  drawDualChart(28, 140, t.cL7TopChart, L7.frozen.map(d => d.err), "#71717a", true, L7.adaptive.map(d => d.err), "#f59e0b", 0, 180);
+  const trueLoads = L7.adaptive.map((_, i) => (i < L7.shift_step ? 0.0 : L7.true_load));
+  drawDualChart(184, 296, t.cL7BotChart, trueLoads, "#e4e4e7", true, L7.adaptive.map(d => d.ud), "#f59e0b", -0.8, 3.8);
+}
+
 function renderAll() {
   if (activeLesson === "lesson-01") renderL1();
   if (activeLesson === "lesson-02") renderL2();
   if (activeLesson === "lesson-03") renderL3();
   if (activeLesson === "lesson-04") renderL4();
+  if (activeLesson === "lesson-05") renderL5();
+  if (activeLesson === "lesson-06") renderL6();
+  if (activeLesson === "lesson-07") renderL7();
 }
 
 // --- Events ---
@@ -1048,70 +1373,67 @@ document.getElementById("btnReset").onclick = () => { theta = 1.5; omega = 0.0; 
 document.getElementById("btnKick").onclick = () => { omega += 5.0; };
 noiseSlider.oninput = (e) => { noiseStd = parseFloat(e.target.value); noiseVal.textContent = noiseStd.toFixed(1); };
 
-l2Slider.oninput = (e) => {
-  l2Animating = false; btnL2Anim.textContent = I18N[lang].l2AnimStart;
-  l2SnapIdx = parseInt(e.target.value, 10); renderL2();
-};
-btnL2Anim.onclick = () => {
-  l2Animating = !l2Animating;
-  if (l2Animating && l2SnapIdx >= L2.snap_epochs.length - 1) l2SnapIdx = 0;
-  btnL2Anim.textContent = l2Animating ? I18N[lang].l2AnimStop : I18N[lang].l2AnimStart;
-};
+l2Slider.oninput = (e) => { l2Animating = false; btnL2Anim.textContent = I18N[lang].l2AnimStart; l2SnapIdx = parseInt(e.target.value, 10); renderL2(); };
+btnL2Anim.onclick = () => { l2Animating = !l2Animating; if (l2Animating && l2SnapIdx >= L2.snap_epochs.length - 1) l2SnapIdx = 0; btnL2Anim.textContent = l2Animating ? I18N[lang].l2AnimStop : I18N[lang].l2AnimStart; };
 
-l3Slider.oninput = (e) => {
-  l3Animating = false; btnL3Anim.textContent = I18N[lang].l3AnimStart;
-  l3SnapIdx = parseInt(e.target.value, 10); renderL3();
-};
-btnL3Anim.onclick = () => {
-  l3Animating = !l3Animating;
-  if (l3Animating && l3SnapIdx >= L3.snap_epochs.length - 1) l3SnapIdx = 0;
-  btnL3Anim.textContent = l3Animating ? I18N[lang].l2AnimStop : I18N[lang].l3AnimStart;
-};
+l3Slider.oninput = (e) => { l3Animating = false; btnL3Anim.textContent = I18N[lang].l3AnimStart; l3SnapIdx = parseInt(e.target.value, 10); renderL3(); };
+btnL3Anim.onclick = () => { l3Animating = !l3Animating; if (l3Animating && l3SnapIdx >= L3.snap_epochs.length - 1) l3SnapIdx = 0; btnL3Anim.textContent = l3Animating ? I18N[lang].l2AnimStop : I18N[lang].l3AnimStart; };
 
 btnL4Play.onclick = () => { l4Playing = !l4Playing; btnL4Play.textContent = l4Playing ? I18N[lang].pause : I18N[lang].play; };
 btnL4Noise.onclick = () => { if (L4) { l4NoiseIdx = (l4NoiseIdx + 1) % L4.obs_variants.length; renderL4(); } };
 
-// Nav links
+l5Slider.oninput = (e) => { l5Animating = false; btnL5Anim.textContent = I18N[lang].l5AnimStart; l5Step = parseInt(e.target.value, 10); renderL5(); };
+btnL5Anim.onclick = () => { l5Animating = !l5Animating; if (l5Animating && l5Step >= 25) l5Step = 0; btnL5Anim.textContent = l5Animating ? I18N[lang].l2AnimStop : I18N[lang].l5AnimStart; };
+
+btnL6Play.onclick = () => { l6Playing = !l6Playing; btnL6Play.textContent = l6Playing ? I18N[lang].pause : I18N[lang].play; };
+document.getElementById("btnL6Reset").onclick = () => { l6Idx = 0; renderL6(); };
+l6Slider.oninput = (e) => { l6Idx = parseInt(e.target.value, 10); renderL6(); };
+
+btnL7Play.onclick = () => { l7Playing = !l7Playing; btnL7Play.textContent = l7Playing ? I18N[lang].pause : I18N[lang].play; };
+document.getElementById("btnL7Reset").onclick = () => { l7Idx = 0; renderL7(); };
+document.getElementById("btnL7Jump").onclick = () => { l7Idx = Math.max(0, L7.shift_step - 10); renderL7(); };
+l7Slider.oninput = (e) => { l7Idx = parseInt(e.target.value, 10); renderL7(); };
+
+// Lesson nav
 document.getElementById("navL1Next").onclick = () => selectLesson("lesson-02");
 document.getElementById("navL2Prev").onclick = () => selectLesson("lesson-01");
 document.getElementById("navL2Next").onclick = () => selectLesson("lesson-03");
 document.getElementById("navL3Prev").onclick = () => selectLesson("lesson-02");
 document.getElementById("navL3Next").onclick = () => selectLesson("lesson-04");
 document.getElementById("navL4Prev").onclick = () => selectLesson("lesson-03");
+document.getElementById("navL4Next").onclick = () => selectLesson("lesson-05");
+document.getElementById("navL5Prev").onclick = () => selectLesson("lesson-04");
+document.getElementById("navL5Next").onclick = () => selectLesson("lesson-06");
+document.getElementById("navL6Prev").onclick = () => selectLesson("lesson-05");
+document.getElementById("navL6Next").onclick = () => selectLesson("lesson-07");
+document.getElementById("navL7Prev").onclick = () => selectLesson("lesson-06");
 
 selectLesson(activeLesson);
 
 setInterval(() => {
-  if (activeLesson === "lesson-01" && playing) {
-    stepPhysics();
-    renderL1();
-  }
+  if (activeLesson === "lesson-01" && playing) { stepPhysics(); renderL1(); }
   if (activeLesson === "lesson-02" && L2) {
     l2SwingIdx = (l2SwingIdx + 1) % L2.thetas.length;
-    if (l2Animating) {
-      l2AnimCounter++;
-      if (l2AnimCounter % 12 === 0) {
-        if (l2SnapIdx < L2.snap_epochs.length - 1) l2SnapIdx++;
-        else { l2Animating = false; btnL2Anim.textContent = I18N[lang].l2AnimStart; }
-      }
+    if (l2Animating && (++l2AnimCounter % 12 === 0)) {
+      if (l2SnapIdx < L2.snap_epochs.length - 1) l2SnapIdx++;
+      else { l2Animating = false; btnL2Anim.textContent = I18N[lang].l2AnimStart; }
     }
     renderL2();
   }
   if (activeLesson === "lesson-03" && L3) {
     l3SwingIdx = (l3SwingIdx + 1) % L3.thetas.length;
-    if (l3Animating) {
-      l3AnimCounter++;
-      if (l3AnimCounter % 12 === 0) {
-        if (l3SnapIdx < L3.snap_epochs.length - 1) l3SnapIdx++;
-        else { l3Animating = false; btnL3Anim.textContent = I18N[lang].l3AnimStart; }
-      }
+    if (l3Animating && (++l3AnimCounter % 12 === 0)) {
+      if (l3SnapIdx < L3.snap_epochs.length - 1) l3SnapIdx++;
+      else { l3Animating = false; btnL3Anim.textContent = I18N[lang].l3AnimStart; }
     }
     renderL3();
   }
-  if (activeLesson === "lesson-04" && L4 && l4Playing) {
-    l4SwingIdx = (l4SwingIdx + 1) % L4.thetas_true.length;
-    renderL4();
+  if (activeLesson === "lesson-04" && L4 && l4Playing) { l4SwingIdx = (l4SwingIdx + 1) % L4.thetas_true.length; renderL4(); }
+  if (activeLesson === "lesson-05" && L5 && l5Animating) {
+    if (++l5Tick % 3 === 0) { l5Step = (l5Step + 1) % 26; renderL5(); }
   }
+  if (activeLesson === "lesson-06" && L6 && l6Playing) { l6Idx = (l6Idx + 1) % L6.frames.length; renderL6(); }
+  if (activeLesson === "lesson-07" && L7 && l7Playing) { l7Idx = (l7Idx + 1) % L7.frozen.length; renderL7(); }
 }, 50);
 </script>
 </body>

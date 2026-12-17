@@ -19,10 +19,10 @@ Each lesson is one small, self-contained script (~35-70 lines) introducing a sin
 
 | Lesson | File | New Concept | What We Verify | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **05** | `05_action_model.py` | Action-conditioned predictor `P(z_t, u_t)` + multi-step rollout loss (`K=5`) | Stable 15-20 step open-loop latent rollouts without sensor feedback | Next |
-| **06** | `06_planner_cem.py` | Latent-space **CEM** planner (receding-horizon MPC) | Underactuated swing-up and upright stabilization purely in latent space | Planned |
-| **07** | `07_physics_shift.py` | Sudden physical shift (load torque + friction) + online latent disturbance observer | Frozen model falls; low-dimensional online adaptation holds upright | Planned |
-| **08** | `08_benchmark.py` | Head-to-head comparison: **PID** vs. **Input-Space MSE Decoder** vs. **Mini-JEPA** | Robustness to distractor noise, rollout consistency, control error | Planned |
+| **05** | `05_action_model.py` | Action-conditioned predictor `P(z_t, u_t)` + multi-step rollout loss (`K=5`) | Stable 15-20 step open-loop latent rollouts without sensor feedback | Done |
+| **06** | `06_planner_cem.py` | Latent-space **CEM** planner (receding-horizon MPC) | Underactuated swing-up and upright stabilization purely in latent space | Done |
+| **07** | `07_physics_shift.py` | Sudden physical shift (load torque + friction) + online latent disturbance observer | Frozen model falls; low-dimensional online adaptation holds upright | Done |
+| **08** | `08_benchmark.py` | Head-to-head comparison: **PID** vs. **Input-Space MSE Decoder** vs. **Mini-JEPA** | Robustness to distractor noise, rollout consistency, control error | Next |
 
 ## Part 3: Hardware-in-the-Loop (Real Desk Plant)
 
