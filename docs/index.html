@@ -234,6 +234,8 @@
     #l6Pill { min-width: 295px; }
     #l7Pill { min-width: 305px; }
     #l8Pill { min-width: 320px; }
+    #l9Pill { min-width: 280px; }
+    #l10Pill { min-width: 310px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     canvas {
@@ -488,7 +490,53 @@
     </div>
     <div class="lesson-nav">
       <button id="navL8Prev"></button>
-      <button disabled id="navL8Next"></button>
+      <button id="navL8Next"></button>
+    </div>
+  </section>
+
+  <!-- LESSON 9 -->
+  <section class="card hidden" id="lesson-09">
+    <div class="card-head">
+      <h2 id="tL9Title"></h2>
+      <span class="tag">09_xmega_link.py + main.c</span>
+    </div>
+    <p class="desc" id="tL9Desc"></p>
+    <div class="controls">
+      <button id="btnL9Play"></button>
+      <button id="btnL9Reset" class="sec"></button>
+      <input id="l9Slider" type="range" min="0" max="149" step="1" value="0" style="flex:1;min-width:120px" />
+      <span id="l9Pill" class="pill"></span>
+    </div>
+    <div class="grid-2">
+      <canvas id="cL9Board" width="460" height="320"></canvas>
+      <canvas id="cL9Trace" width="460" height="320"></canvas>
+    </div>
+    <div class="lesson-nav">
+      <button id="navL9Prev"></button>
+      <button id="navL9Next"></button>
+    </div>
+  </section>
+
+  <!-- LESSON 10 -->
+  <section class="card hidden" id="lesson-10">
+    <div class="card-head">
+      <h2 id="tL10Title"></h2>
+      <span class="tag">10_real_jepa.py</span>
+    </div>
+    <p class="desc" id="tL10Desc"></p>
+    <div class="controls">
+      <button id="btnL10Play"></button>
+      <button id="btnL10Reset" class="sec"></button>
+      <input id="l10Slider" type="range" min="0" max="239" step="1" value="0" style="flex:1;min-width:120px" />
+      <span id="l10Pill" class="pill"></span>
+    </div>
+    <div class="grid-2">
+      <canvas id="cL10Board" width="460" height="320"></canvas>
+      <canvas id="cL10Charts" width="460" height="320"></canvas>
+    </div>
+    <div class="lesson-nav">
+      <button id="navL10Prev"></button>
+      <button disabled id="navL10Next"></button>
     </div>
   </section>
 
@@ -502,6 +550,8 @@
 <script src="data_l6.js"></script>
 <script src="data_l7.js"></script>
 <script src="data_l8.js"></script>
+<script src="data_l9.js"></script>
+<script src="data_l10.js"></script>
 <script>
 const I18N = {
   pl: {
@@ -516,8 +566,8 @@ const I18N = {
       ["06. Planer CEM", "Swing-up MPC", "#lesson-06"],
       ["07. Zakłócenie", "Adaptacja online", "#lesson-07", false],
       ["08. Benchmark", "PID vs MSE vs JEPA", "#lesson-08", false],
-      ["09. XMEGA Link", "USB/COM: PWM + ADC", null, true],
-      ["10. Fizyczny JEPA", "Model na biurku", null, true],
+      ["09. XMEGA Link", "USB/COM: PWM + ADC", "#lesson-09", true],
+      ["10. Fizyczny JEPA", "Model na biurku", "#lesson-10", true],
     ],
     l1Title: "Lekcja 1: Środowisko (wahadło + szum)",
     l1Desc: "Co <code>50 ms</code> sieć dostaje wektor <strong>19 liczb <code>x_t</code></strong>: tylko pierwsze <strong>3 kanały</strong> (bursztyn) to prawdziwa fizyka wahadła (<code>sin θ, cos θ, ω/5</code>), a pozostałe <strong>16 kanałów</strong> (szare) to losowy szum tła.",
@@ -607,6 +657,18 @@ const I18N = {
     cL8RowCtrl: "Błąd po skoku (+3.2 N·m)",
     cL8PidNote: "Uczciwie o PID: start z 15° od pionu -> błąd",
 
+    l9Title: "Lekcja 9: Prawdziwa płytka ATxmega256A3BU (USB CDC + PGA 16×)",
+    l9Desc: "Wychodzimy z symulatora! Własny firmware w C (<code>3 KB</code> flasha) daje natywny port USB COM, steruje podświetleniem LCD (<code>PE4 PWM</code>) i czyta 6 prawdziwych kanałów 12-bit ADC: czujnik światła <code>PA0</code> (wzmocniony sprzętowo przez PGA <code>16×</code> z 10 ms filtrem 100 Hz), termistor NTC i szumiące wejścia.",
+    cL9BoardTitle: "ATxmega256A3BU na żywo: podświetlenie LCD + 6 kanałów ADC",
+    cL9TraceTop: "Prawdziwy odczyt PA0 (czujnik światła TEMT6000, PGA 16×)",
+    cL9TraceBot: "Pobudzenie eksploracyjne PWM podświetlenia LCD [0..255]",
+
+    l10Title: "Lekcja 10: Mini-JEPA na żywej płytce (zamknięta pętla 20 Hz)",
+    l10Desc: "Na 300 prawdziwych próbkach z biurka (18 kanałów: 6 realnych ADC + 12 szumu) Mini-JEPA wytrenował się w <code>1.2 s</code> na RTX 4060 (sonda fizyki <code>R² = 0.936</code>) i na żywo steruje jasnością ekranu LCD w przestrzeni ukrytej <code>z</code>, śledząc kolejne cele z błędem <code>11.1%</code> zakresu.",
+    cL10BoardTitle: "Zamknięta pętla na płytce: jasność ekranu LCD vs cel PA0",
+    cL10ChartTop: "Śledzenie na żywo: cel w z (przerywana) vs prawdziwe PA0",
+    cL10ChartBot: "Sterowanie wybrane przez planer CEM [PWM 0..255]",
+
     navStart: "Początek kursu",
     navPrev1: "← Lekcja 1: Wahadło",
     navNext2: "Lekcja 2: Naiwny JEPA →",
@@ -622,8 +684,12 @@ const I18N = {
     navNext7: "Lekcja 7: Skok fizyki →",
     navPrev7: "← Lekcja 7: Skok fizyki",
     navNext8: "Lekcja 8: Benchmark →",
-    navNext9: "Część 2: ATxmega HIL (wkrótce)",
-    footer: "Mini-JEPA World Model Lab · Symulacja ukończona (01–08). Kolejny etap: prawdziwy sprzęt ATxmega HIL.",
+    navPrev8: "← Lekcja 8: Benchmark",
+    navNext9: "Lekcja 9: ATxmega Link →",
+    navPrev9: "← Lekcja 9: ATxmega Link",
+    navNext10: "Lekcja 10: Fizyczny JEPA →",
+    navEnd: "Koniec kursu (01–10)",
+    footer: "Mini-JEPA World Model Lab · Pełny kurs (01–10): od symulatora wahadła po prawdziwą płytkę ATxmega256A3BU.",
   },
   en: {
     sub: "Step-by-step lab: building a JEPA world model from scratch in pure PyTorch.",
@@ -637,8 +703,8 @@ const I18N = {
       ["06. CEM Plan", "Swing-up MPC", "#lesson-06"],
       ["07. Shift", "Disturbance ID", "#lesson-07", false],
       ["08. Benchmark", "PID vs MSE vs JEPA", "#lesson-08", false],
-      ["09. XMEGA Link", "USB/COM: PWM + ADC", null, true],
-      ["10. Real JEPA", "Hardware-in-Loop", null, true],
+      ["09. XMEGA Link", "USB/COM: PWM + ADC", "#lesson-09", true],
+      ["10. Real JEPA", "Hardware-in-Loop", "#lesson-10", true],
     ],
     l1Title: "Lesson 1: The Environment (pendulum + noise)",
     l1Desc: "Every <code>50 ms</code>, the network receives a <strong>19-number vector <code>x_t</code></strong>: only the first <strong>3 channels</strong> (amber) carry real physics (<code>sin θ, cos θ, ω/5</code>), while the remaining <strong>16 channels</strong> (gray) are pure random noise.",
@@ -728,6 +794,18 @@ const I18N = {
     cL8RowCtrl: "Post-shift error (+3.2)",
     cL8PidNote: "Fair PID check (start 15° from top) -> err",
 
+    l9Title: "Lesson 9: Real ATxmega256A3BU Board (Native USB CDC + 16× PGA)",
+    l9Desc: "Leaving the simulator! Our bare-metal C firmware (<code>3 KB</code> flash) exposes a native USB COM port, drives the onboard LCD backlight (<code>PE4 PWM</code>), and samples 6 real 12-bit ADC channels: <code>PA0</code> ambient light (16× hardware PGA with 10 ms 100 Hz mains integration), NTC thermistor, and noisy expansion pins.",
+    cL9BoardTitle: "Live ATxmega256A3BU: LCD Backlight + 6 Real ADC Channels",
+    cL9TraceTop: "Real PA0 light reading (TEMT6000, 16× PGA)",
+    cL9TraceBot: "Exploratory LCD backlight PWM excitation [0..255]",
+
+    l10Title: "Lesson 10: Mini-JEPA Running Live on Physical ATxmega (20 Hz HIL)",
+    l10Desc: "Trained in <code>1.2 s</code> on RTX 4060 from 300 real desk transitions (18D input: 6 real ADC + 12 noise channels), Mini-JEPA discovers the light sensor (<code>probe R² = 0.936</code>) and tracks changing brightness goals in latent space <code>z</code> with <code>11.1%</code> MAE.",
+    cL10BoardTitle: "Live Hardware Loop: LCD Backlight vs. Target PA0",
+    cL10ChartTop: "Live tracking: latent goal (dashed) vs. real PA0 sensor",
+    cL10ChartBot: "CEM planner output on PE4 [PWM 0..255]",
+
     navStart: "Start of course",
     navPrev1: "← Lesson 1: Pendulum",
     navNext2: "Lesson 2: Naive JEPA →",
@@ -743,12 +821,16 @@ const I18N = {
     navNext7: "Lesson 7: Physics Shift →",
     navPrev7: "← Lesson 7: Physics Shift",
     navNext8: "Lesson 8: Benchmark →",
-    navNext9: "Part 2: ATxmega HIL (soon)",
-    footer: "Mini-JEPA World Model Lab · Simulation complete (01–08). Next phase: real ATxmega hardware loop.",
+    navPrev8: "← Lesson 8: Benchmark",
+    navNext9: "Lesson 9: ATxmega Link →",
+    navPrev9: "← Lesson 9: ATxmega Link",
+    navNext10: "Lesson 10: Real JEPA →",
+    navEnd: "Course complete (01–10)",
+    footer: "Mini-JEPA World Model Lab · Full course (01–10): from pendulum simulation to live ATxmega256A3BU hardware.",
   },
 };
 
-const VALID_LESSONS = ["lesson-01", "lesson-02", "lesson-03", "lesson-04", "lesson-05", "lesson-06", "lesson-07", "lesson-08"];
+const VALID_LESSONS = ["lesson-01", "lesson-02", "lesson-03", "lesson-04", "lesson-05", "lesson-06", "lesson-07", "lesson-08", "lesson-09", "lesson-10"];
 let lang = localStorage.getItem("jepa_lang") === "en" ? "en" : "pl";
 const initHash = window.location.hash.slice(1);
 let activeLesson = VALID_LESSONS.includes(initHash) ? initHash : "lesson-01";
@@ -842,6 +924,24 @@ const l8Slider = document.getElementById("l8Slider");
 const l8Pill = document.getElementById("l8Pill");
 let l8Idx = 0, l8Playing = true;
 
+// Lesson 9
+const L9 = window.L9_DATA;
+const cL9Board = setupCanvas("cL9Board");
+const cL9Trace = setupCanvas("cL9Trace");
+const btnL9Play = document.getElementById("btnL9Play");
+const l9Slider = document.getElementById("l9Slider");
+const l9Pill = document.getElementById("l9Pill");
+let l9Idx = 0, l9Playing = true, l9Tick = 0;
+
+// Lesson 10
+const L10 = window.L10_DATA;
+const cL10Board = setupCanvas("cL10Board");
+const cL10Charts = setupCanvas("cL10Charts");
+const btnL10Play = document.getElementById("btnL10Play");
+const l10Slider = document.getElementById("l10Slider");
+const l10Pill = document.getElementById("l10Pill");
+let l10Idx = 0, l10Playing = true;
+
 function applyLang() {
   const t = I18N[lang];
   document.documentElement.lang = lang;
@@ -896,6 +996,16 @@ function applyLang() {
   btnL8Play.textContent = l8Playing ? t.pause : t.play;
   document.getElementById("btnL8Reset").textContent = t.restart;
   document.getElementById("btnL8Jump").textContent = t.l7Jump;
+  // L9
+  document.getElementById("tL9Title").textContent = t.l9Title;
+  document.getElementById("tL9Desc").innerHTML = t.l9Desc;
+  btnL9Play.textContent = l9Playing ? t.pause : t.play;
+  document.getElementById("btnL9Reset").textContent = t.restart;
+  // L10
+  document.getElementById("tL10Title").textContent = t.l10Title;
+  document.getElementById("tL10Desc").innerHTML = t.l10Desc;
+  btnL10Play.textContent = l10Playing ? t.pause : t.play;
+  document.getElementById("btnL10Reset").textContent = t.restart;
 
   // Nav buttons
   document.getElementById("navL1Prev").textContent = t.navStart;
@@ -914,6 +1024,10 @@ function applyLang() {
   document.getElementById("navL7Next").textContent = t.navNext8;
   document.getElementById("navL8Prev").textContent = t.navPrev7;
   document.getElementById("navL8Next").textContent = t.navNext9;
+  document.getElementById("navL9Prev").textContent = t.navPrev8;
+  document.getElementById("navL9Next").textContent = t.navNext10;
+  document.getElementById("navL10Prev").textContent = t.navPrev9;
+  document.getElementById("navL10Next").textContent = t.navEnd;
   document.getElementById("tFooter").textContent = t.footer;
 
   document.getElementById("roadmap").innerHTML = t.steps
@@ -1544,6 +1658,206 @@ function renderL8() {
   cL8Diag.fillText(`${t.cL8PidNote} ${m.pid_near_post.toFixed(1)}°`, 16, H - 12);
 }
 
+// ---------- Lesson 9 (Real ATxmega hardware link) ----------
+function drawXmegaBoard(ctx, x0, y0, bw, bh, pwmVal, pa0Val) {
+  const frac = Math.max(0, Math.min(1, pwmVal / 255));
+  // PCB outline
+  ctx.fillStyle = "#111114";
+  ctx.strokeStyle = "#3f3f46";
+  ctx.lineWidth = 1.6;
+  ctx.fillRect(x0, y0, bw, bh);
+  ctx.strokeRect(x0, y0, bw, bh);
+
+  // USB plug at top
+  ctx.fillStyle = "#52525b";
+  ctx.fillRect(x0 + bw * 0.42, y0 - 6, bw * 0.16, 12);
+
+  // MCU chip (left)
+  ctx.fillStyle = "#1c1c21";
+  ctx.strokeStyle = "#52525b";
+  ctx.fillRect(x0 + 18, y0 + 52, 46, 46);
+  ctx.strokeRect(x0 + 18, y0 + 52, 46, 46);
+  ctx.fillStyle = "#a1a1aa";
+  ctx.font = "600 9px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("XMEGA", x0 + 41, y0 + 73);
+  ctx.fillText("256A3BU", x0 + 41, y0 + 85);
+
+  // LCD screen with live glowing backlight (PE4 PWM)
+  const lx = x0 + 78, ly = y0 + 38, lw = bw - 94, lh = 62;
+  ctx.fillStyle = `rgba(245, 158, 11, ${(0.08 + 0.78 * frac).toFixed(2)})`;
+  ctx.fillRect(lx, ly, lw, lh);
+  ctx.strokeStyle = frac > 0.1 ? "#f59e0b" : "#3f3f46";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(lx, ly, lw, lh);
+  ctx.fillStyle = frac > 0.45 ? "#09090b" : "#fafafa";
+  ctx.font = "600 11px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(`LCD PWM: ${String(pwmVal).padStart(3, " ")}`, lx + lw * 0.5, ly + 28);
+  ctx.font = "10px ui-monospace, monospace";
+  ctx.fillText(`PE4 = ${Math.round(frac * 100)}%`, lx + lw * 0.5, ly + 45);
+
+  // Optical rays from LCD down to TEMT6000 light sensor
+  const sx = x0 + bw * 0.52, sy = y0 + bh - 26;
+  ctx.strokeStyle = `rgba(245, 158, 11, ${(0.15 + 0.75 * frac).toFixed(2)})`;
+  ctx.setLineDash([3, 3]);
+  ctx.lineWidth = 1.6;
+  [-16, 0, 16].forEach(dx => {
+    ctx.beginPath();
+    ctx.moveTo(lx + lw * 0.4 + dx, ly + lh);
+    ctx.lineTo(sx + dx * 0.3, sy - 10);
+    ctx.stroke();
+  });
+  ctx.setLineDash([]);
+
+  // TEMT6000 light sensor pad
+  ctx.fillStyle = "#1c170b";
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 1.4;
+  ctx.fillRect(sx - 44, sy - 10, 88, 22);
+  ctx.strokeRect(sx - 44, sy - 10, 88, 22);
+  ctx.fillStyle = "#f59e0b";
+  ctx.font = "600 10px ui-monospace, monospace";
+  ctx.fillText(`PA0: ${Math.round(pa0Val)}`, sx, sy + 5);
+}
+
+function renderL9() {
+  if (!L9) return;
+  const t = I18N[lang], pwm = L9.pwm[l9Idx], adc = L9.adc[l9Idx];
+  l9Slider.value = l9Idx;
+  l9Pill.textContent = `t=${(l9Idx * L9.dt).toFixed(1)}s | PWM=${String(pwm).padStart(3,"\u00A0")} | PA0=${adc[0].toFixed(0).padStart(4,"\u00A0")}`;
+
+  // Left: Board graphic + 6 real ADC channel bars
+  let W = cL9Board.logicalW, H = cL9Board.logicalH;
+  cL9Board.clearRect(0, 0, W, H); cL9Board.fillStyle = "#16161a"; cL9Board.fillRect(0, 0, W, H);
+  cL9Board.fillStyle = "#e4e4e7"; cL9Board.font = "600 13px Inter, system-ui, sans-serif"; cL9Board.textAlign = "left";
+  cL9Board.fillText(t.cL9BoardTitle, 16, 24);
+  drawXmegaBoard(cL9Board, 18, 44, 210, 152, pwm, adc[0]);
+
+  // Right side of left canvas: 6 real ADC bars
+  const bx0 = 248, bw = W - 264, labels = ["PA0", "NTC", "RC", "PA4", "PA5", "PA6"];
+  cL9Board.fillStyle = "#a1a1aa"; cL9Board.font = "600 10.5px ui-monospace, monospace"; cL9Board.textAlign = "left";
+  cL9Board.fillText("12-bit ADC (COM7)", bx0, 52);
+  adc.forEach((val, i) => {
+    const ry = 70 + i * 24;
+    const norm = Math.max(0.02, Math.min(1, val / 2048));
+    cL9Board.fillStyle = i === 0 ? "#f59e0b" : "#a1a1aa";
+    cL9Board.font = "10.5px ui-monospace, monospace"; cL9Board.textAlign = "left";
+    cL9Board.fillText(labels[i], bx0, ry + 11);
+    cL9Board.fillStyle = "#222228"; cL9Board.fillRect(bx0 + 34, ry + 2, bw - 74, 12);
+    cL9Board.fillStyle = i === 0 ? "#f59e0b" : "#6b6b78";
+    cL9Board.fillRect(bx0 + 34, ry + 2, (bw - 74) * norm, 12);
+    cL9Board.fillStyle = "#d4d4d8"; cL9Board.textAlign = "right";
+    cL9Board.fillText(String(Math.round(val)), W - 16, ry + 11);
+  });
+
+  // Bottom bar
+  cL9Board.fillStyle = "#111114"; cL9Board.strokeStyle = "#27272a"; cL9Board.lineWidth = 1;
+  cL9Board.fillRect(18, H - 40, W - 36, 26); cL9Board.strokeRect(18, H - 40, W - 36, 26);
+  cL9Board.fillStyle = "#f59e0b"; cL9Board.font = "600 11px ui-monospace, monospace"; cL9Board.textAlign = "center";
+  cL9Board.fillText(`USB CDC 20Hz | PA0 span: ${Math.round(L9.light_min)} → ${Math.round(L9.light_max)} (+${Math.round(L9.light_max - L9.light_min)})`, W * 0.5, H - 23);
+
+  // Right canvas: 2 stacked real traces (PA0 light & PWM excitation)
+  W = cL9Trace.logicalW; H = cL9Trace.logicalH;
+  cL9Trace.clearRect(0, 0, W, H); cL9Trace.fillStyle = "#16161a"; cL9Trace.fillRect(0, 0, W, H);
+  const padL = 46, padR = 16, N = L9.pwm.length, cw = W - padL - padR;
+  const lights = L9.adc.map(r => r[0]);
+  const yMinL = Math.floor(Math.min(...lights) - 25), yMaxL = Math.ceil(Math.max(...lights) + 25);
+
+  function drawL9Chart(yTop, yBot, title, arr, yMin, yMax, col) {
+    const ch = yBot - yTop;
+    cL9Trace.fillStyle = "#e4e4e7"; cL9Trace.font = "600 11.5px Inter, system-ui, sans-serif"; cL9Trace.textAlign = "left";
+    cL9Trace.fillText(title, padL, yTop - 6);
+    cL9Trace.strokeStyle = "#222228"; cL9Trace.lineWidth = 1; cL9Trace.strokeRect(padL, yTop, cw, ch);
+    cL9Trace.fillStyle = "#a1a1aa"; cL9Trace.font = "10px ui-monospace, monospace"; cL9Trace.textAlign = "right";
+    cL9Trace.fillText(String(yMax), padL - 5, yTop + 9); cL9Trace.fillText(String(yMin), padL - 5, yBot);
+    cL9Trace.strokeStyle = col; cL9Trace.lineWidth = 2;
+    cL9Trace.beginPath();
+    arr.forEach((v, i) => {
+      const x = padL + (i / (N - 1)) * cw;
+      const y = yBot - ((v - yMin) / Math.max(1, yMax - yMin)) * ch;
+      i === 0 ? cL9Trace.moveTo(x, y) : cL9Trace.lineTo(x, y);
+    });
+    cL9Trace.stroke();
+    const cx = padL + (l9Idx / (N - 1)) * cw;
+    cL9Trace.strokeStyle = "rgba(245, 158, 11, 0.6)"; cL9Trace.beginPath(); cL9Trace.moveTo(cx, yTop); cL9Trace.lineTo(cx, yBot); cL9Trace.stroke();
+  }
+  drawL9Chart(28, 142, t.cL9TraceTop, lights, yMinL, yMaxL, "#f59e0b");
+  drawL9Chart(186, 298, t.cL9TraceBot, L9.pwm, 0, 260, "#d4d4d8");
+}
+
+// ---------- Lesson 10 (Live Mini-JEPA closed-loop on ATxmega) ----------
+function renderL10() {
+  if (!L10) return;
+  const t = I18N[lang], sp = L10.sp[l10Idx], yv = L10.y[l10Idx], pwm = L10.pwm[l10Idx], ud = L10.u_dist[l10Idx];
+  l10Slider.value = l10Idx;
+  l10Pill.textContent = `t=${L10.t[l10Idx].toFixed(2)}s | sp:${sp.toFixed(0)} | y:${yv.toFixed(0)} | PWM:${String(pwm).padStart(3,"\u00A0")}`;
+
+  // Left: live board + vertical light meter with goal line
+  let W = cL10Board.logicalW, H = cL10Board.logicalH;
+  cL10Board.clearRect(0, 0, W, H); cL10Board.fillStyle = "#16161a"; cL10Board.fillRect(0, 0, W, H);
+  cL10Board.fillStyle = "#e4e4e7"; cL10Board.font = "600 13px Inter, system-ui, sans-serif"; cL10Board.textAlign = "left";
+  cL10Board.fillText(t.cL10BoardTitle, 16, 24);
+  drawXmegaBoard(cL10Board, 18, 46, 228, 162, pwm, yv);
+
+  // Vertical target vs measured gauge
+  const gx = 276, gy = 54, gw = 44, gh = 148;
+  const lo = L10.light_min - 30, hi = L10.light_max + 40;
+  const yNorm = Math.max(0, Math.min(1, (yv - lo) / (hi - lo)));
+  const spNorm = Math.max(0, Math.min(1, (sp - lo) / (hi - lo)));
+
+  cL10Board.fillStyle = "#111114"; cL10Board.strokeStyle = "#3f3f46"; cL10Board.lineWidth = 1.2;
+  cL10Board.fillRect(gx, gy, gw, gh); cL10Board.strokeRect(gx, gy, gw, gh);
+  cL10Board.fillStyle = "#f59e0b";
+  cL10Board.fillRect(gx + 3, gy + gh * (1 - yNorm), gw - 6, gh * yNorm);
+
+  // Target marker line
+  const spY = gy + gh * (1 - spNorm);
+  cL10Board.strokeStyle = "#fafafa"; cL10Board.lineWidth = 2.5;
+  cL10Board.beginPath(); cL10Board.moveTo(gx - 8, spY); cL10Board.lineTo(gx + gw + 8, spY); cL10Board.stroke();
+
+  cL10Board.font = "600 11px ui-monospace, monospace"; cL10Board.textAlign = "left";
+  cL10Board.fillStyle = "#fafafa"; cL10Board.fillText(`Target: ${sp.toFixed(0)}`, gx + gw + 14, gy + 24);
+  cL10Board.fillStyle = "#f59e0b"; cL10Board.fillText(`Actual: ${yv.toFixed(0)}`, gx + gw + 14, gy + 46);
+  cL10Board.fillStyle = "#d4d4d8"; cL10Board.fillText(`PWM:    ${pwm}`, gx + gw + 14, gy + 68);
+  cL10Board.fillStyle = "#a1a1aa"; cL10Board.fillText(`u_dist: ${fmtNum(ud)}`, gx + gw + 14, gy + 90);
+  cL10Board.fillStyle = "#f59e0b"; cL10Board.fillText(`R²:     ${L10.probe_r2.toFixed(3)}`, gx + gw + 14, gy + 124);
+  cL10Board.fillStyle = "#a1a1aa"; cL10Board.fillText(`MAE:    ${L10.mae_pct.toFixed(1)}%`, gx + gw + 14, gy + 144);
+
+  cL10Board.fillStyle = "rgba(245, 158, 11, 0.10)"; cL10Board.strokeStyle = "#f59e0b"; cL10Board.lineWidth = 1;
+  cL10Board.fillRect(18, H - 40, W - 36, 26); cL10Board.strokeRect(18, H - 40, W - 36, 26);
+  cL10Board.fillStyle = "#f59e0b"; cL10Board.font = "600 11px ui-monospace, monospace"; cL10Board.textAlign = "center";
+  cL10Board.fillText("Real ATxmega256A3BU (18D input -> 4D z -> CEM MPC)", W * 0.5, H - 23);
+
+  // Right: 2 stacked live closed-loop charts
+  W = cL10Charts.logicalW; H = cL10Charts.logicalH;
+  cL10Charts.clearRect(0, 0, W, H); cL10Charts.fillStyle = "#16161a"; cL10Charts.fillRect(0, 0, W, H);
+  const padL = 46, padR = 16, N = L10.t.length, cw = W - padL - padR;
+
+  function drawChart(yTop, yBot, title, s1, c1, d1, s2, c2, yMin, yMax) {
+    const ch = yBot - yTop;
+    cL10Charts.fillStyle = "#e4e4e7"; cL10Charts.font = "600 11.2px Inter, system-ui, sans-serif"; cL10Charts.textAlign = "left";
+    cL10Charts.fillText(title, padL, yTop - 6);
+    cL10Charts.strokeStyle = "#222228"; cL10Charts.lineWidth = 1; cL10Charts.strokeRect(padL, yTop, cw, ch);
+    cL10Charts.fillStyle = "#a1a1aa"; cL10Charts.font = "10px ui-monospace, monospace"; cL10Charts.textAlign = "right";
+    cL10Charts.fillText(String(Math.round(yMax)), padL - 5, yTop + 9);
+    cL10Charts.fillText(String(Math.round(yMin)), padL - 5, yBot);
+    const series = s2 ? [[s1, c1, d1], [s2, c2, false]] : [[s1, c1, d1]];
+    series.forEach(([arr, col, dashed]) => {
+      cL10Charts.strokeStyle = col; cL10Charts.lineWidth = 2.1; cL10Charts.setLineDash(dashed ? [4, 4] : []);
+      cL10Charts.beginPath();
+      for (let i = 0; i <= l10Idx; i++) {
+        const x = padL + (i / (N - 1)) * cw;
+        const y = yBot - ((Math.max(yMin, Math.min(yMax, arr[i])) - yMin) / Math.max(1, yMax - yMin)) * ch;
+        i === 0 ? cL10Charts.moveTo(x, y) : cL10Charts.lineTo(x, y);
+      }
+      cL10Charts.stroke(); cL10Charts.setLineDash([]);
+    });
+  }
+  drawChart(28, 142, t.cL10ChartTop, L10.sp, "#fafafa", true, L10.y, "#f59e0b", lo, hi);
+  drawChart(186, 298, t.cL10ChartBot, L10.pwm, "#d4d4d8", false, null, null, 0, 260);
+}
+
 function renderAll() {
   if (activeLesson === "lesson-01") renderL1();
   if (activeLesson === "lesson-02") renderL2();
@@ -1553,6 +1867,8 @@ function renderAll() {
   if (activeLesson === "lesson-06") renderL6();
   if (activeLesson === "lesson-07") renderL7();
   if (activeLesson === "lesson-08") renderL8();
+  if (activeLesson === "lesson-09") renderL9();
+  if (activeLesson === "lesson-10") renderL10();
 }
 
 // --- Events ---
@@ -1587,6 +1903,14 @@ document.getElementById("btnL8Reset").onclick = () => { l8Idx = 0; renderL8(); }
 document.getElementById("btnL8Jump").onclick = () => { l8Idx = Math.max(0, L8.shift_step - 10); renderL8(); };
 l8Slider.oninput = (e) => { l8Idx = parseInt(e.target.value, 10); renderL8(); };
 
+btnL9Play.onclick = () => { l9Playing = !l9Playing; btnL9Play.textContent = l9Playing ? I18N[lang].pause : I18N[lang].play; };
+document.getElementById("btnL9Reset").onclick = () => { l9Idx = 0; renderL9(); };
+l9Slider.oninput = (e) => { l9Idx = parseInt(e.target.value, 10); renderL9(); };
+
+btnL10Play.onclick = () => { l10Playing = !l10Playing; btnL10Play.textContent = l10Playing ? I18N[lang].pause : I18N[lang].play; };
+document.getElementById("btnL10Reset").onclick = () => { l10Idx = 0; renderL10(); };
+l10Slider.oninput = (e) => { l10Idx = parseInt(e.target.value, 10); renderL10(); };
+
 // Lesson nav
 document.getElementById("navL1Next").onclick = () => selectLesson("lesson-02");
 document.getElementById("navL2Prev").onclick = () => selectLesson("lesson-01");
@@ -1602,6 +1926,10 @@ document.getElementById("navL6Next").onclick = () => selectLesson("lesson-07");
 document.getElementById("navL7Prev").onclick = () => selectLesson("lesson-06");
 document.getElementById("navL7Next").onclick = () => selectLesson("lesson-08");
 document.getElementById("navL8Prev").onclick = () => selectLesson("lesson-07");
+document.getElementById("navL8Next").onclick = () => selectLesson("lesson-09");
+document.getElementById("navL9Prev").onclick = () => selectLesson("lesson-08");
+document.getElementById("navL9Next").onclick = () => selectLesson("lesson-10");
+document.getElementById("navL10Prev").onclick = () => selectLesson("lesson-09");
 
 selectLesson(activeLesson);
 
@@ -1630,6 +1958,8 @@ setInterval(() => {
   if (activeLesson === "lesson-06" && L6 && l6Playing) { l6Idx = (l6Idx + 1) % L6.frames.length; renderL6(); }
   if (activeLesson === "lesson-07" && L7 && l7Playing) { l7Idx = (l7Idx + 1) % L7.frozen.length; renderL7(); }
   if (activeLesson === "lesson-08" && L8 && l8Playing) { l8Idx = (l8Idx + 1) % L8.th_jepa.length; renderL8(); }
+  if (activeLesson === "lesson-09" && L9 && l9Playing && (++l9Tick % 2 === 0)) { l9Idx = (l9Idx + 1) % L9.pwm.length; renderL9(); }
+  if (activeLesson === "lesson-10" && L10 && l10Playing) { l10Idx = (l10Idx + 1) % L10.t.length; renderL10(); }
 }, 50);
 </script>
 </body>

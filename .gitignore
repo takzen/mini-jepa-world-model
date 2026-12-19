@@ -4,5 +4,7 @@ __pycache__/
 *.pt
 outputs/
 wpisy/
+firmware/*/build/
+docs/doc8394.pdf
 .pytest_cache/
 GEMINI.md

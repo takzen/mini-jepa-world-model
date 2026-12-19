@@ -28,5 +28,5 @@ Each lesson is one small, self-contained script (~35-70 lines) introducing a sin
 
 | Lesson | File | New Concept | What We Verify | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **09** | `09_xmega_link.py` | Real-time USB/COM bridge to `ATxmega256A3BU Xplained` (PWM LED actuator + 12-bit ADC light sensor) | Stable 20 Hz closed-loop telemetry and real sensor noise capture | Next |
-| **10** | `10_real_jepa.py` | Train Mini-JEPA + latent CEM planner on real captured hardware trajectories | Closed-loop control on the physical desk loop + live hand/lamp disturbance rejection | Planned |
+| **09** | `09_xmega_link.py` + `firmware/xmega_hil/` | Bare-metal USB CDC bridge to `ATxmega256A3BU Xplained` (LCD backlight PWM `PE4` + 12-bit 16x PGA light sensor `PA0` + 10 ms flicker averaging) | Stable 20 Hz closed-loop telemetry (`+220 LSB` optical step with zero external wiring) | Done |
+| **10** | `10_real_jepa.py` | Live Mini-JEPA + VICReg + latent CEM MPC with bounded disturbance observer on 18D noisy hardware stream | `1.2 s` training on RTX 4060, `R² = 0.936` light probe, live step tracking (`MAE = 11.1%` despite ambient drift & PCB LED crosstalk) | Done |
